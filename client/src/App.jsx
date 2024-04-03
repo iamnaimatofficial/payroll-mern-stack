@@ -5,6 +5,8 @@ import Dashboard from "./_root/pages/Dashboard";
 import AuthLayout from "./_auth/AuthLayout";
 import SignupForm from "./_auth/forms/SigupForm";
 import SigninForm from "./_auth/forms/SiginForm";
+import Employees from "./_root/pages/Employees";
+import Designation from "./../../backend/models/designationModel";
 
 function App() {
 	return (
@@ -19,7 +21,10 @@ function App() {
 
 					{/* Private Routes */}
 					<Route element={<RootLayout />}>
-						<Route path="/" element={<Dashboard />} />
+						<Route index element={<Dashboard />} />
+						<Route path="/employees" element={<Employees />} />
+						<Route path="/designations" element={<Designation />} />
+						<Route path="/sections" element={<Sections />} />
 					</Route>
 				</Routes>
 			</main>

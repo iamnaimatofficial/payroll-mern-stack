@@ -1,11 +1,11 @@
 // import Topbar from "@/components/shared/Topbar";
 import { Outlet } from "react-router-dom";
-import LeftSidebar from "../components/LeftSidebar";
+import LeftSidebar from "../components/sidebar/LeftSidebar";
 
 const RootLayout = () => {
 	return (
 		<div className="flex min-h-screen">
-			<LeftSidebar />
+			<LeftSidebar/>
 
 			<section className="flex-1 overflow-y-auto">
 				<Outlet />

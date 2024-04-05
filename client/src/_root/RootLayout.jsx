@@ -5,9 +5,9 @@ import LeftSidebar from "../components/sidebar/LeftSidebar";
 const RootLayout = () => {
 	return (
 		<div className="flex min-h-screen">
-			<LeftSidebar/>
+			<LeftSidebar />
 
-			<section className="flex-1 overflow-y-auto">
+			<section className="flex-1 overflow-y-auto mt-3 p-4">
 				<Outlet />
 			</section>
 		</div>

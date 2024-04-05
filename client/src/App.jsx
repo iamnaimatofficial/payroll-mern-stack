@@ -1,12 +1,23 @@
 import "./App.css";
 import { Route, Routes } from "react-router-dom";
-import RootLayout from "./_root/RootLayout";
-import Dashboard from "./_root/pages/Dashboard";
+
+// Auth Layout and Pages
 import AuthLayout from "./_auth/AuthLayout";
 import SignupForm from "./_auth/forms/SigupForm";
 import SigninForm from "./_auth/forms/SiginForm";
+
+// Root Layout and Pages
+import RootLayout from "./_root/RootLayout";
+import Dashboard from "./_root/pages/Dashboard";
 import Employees from "./_root/pages/Employees";
-import Designation from "./../../backend/models/designationModel";
+import Sections from "./_root/pages/Sections";
+import Scales from "./_root/pages/Scales";
+import Wages from "./_root/pages/Wages";
+import Payroll from "./_root/pages/Payroll";
+import Allowances from "./_root/pages/Allowances";
+import Deductions from "./_root/pages/Deductions";
+import Designations from "./_root/pages/Designations";
+import CreateEmployee from "./_root/pages/CreateEmployee";
 
 function App() {
 	return (
@@ -23,8 +34,14 @@ function App() {
 					<Route element={<RootLayout />}>
 						<Route index element={<Dashboard />} />
 						<Route path="/employees" element={<Employees />} />
-						<Route path="/designations" element={<Designation />} />
+						<Route path="/create-employee" element={<CreateEmployee />} />
+						<Route path="/designations" element={<Designations />} />
 						<Route path="/sections" element={<Sections />} />
+						<Route path="/scales" element={<Scales />} />
+						<Route path="/allowances" element={<Allowances />} />
+						<Route path="/deductions" element={<Deductions />} />
+						<Route path="/wages" element={<Wages />} />
+						<Route path="/payroll" element={<Payroll />} />
 					</Route>
 				</Routes>
 			</main>

@@ -1,15 +1,9 @@
-import {
-	Card,
-	Input,
-	Checkbox,
-	Button,
-	Typography,
-} from "@material-tailwind/react";
+import { Card, Input, Button, Typography } from "@material-tailwind/react";
 import { Link } from "react-router-dom";
 
 const SignupForm = () => {
 	return (
-		<Card color="transparent" shadow={false}>
+		<Card color="transparent" shadow={true} className="rounded p-4">
 			<Typography variant="h4" color="blue-gray">
 				Sign Up
 			</Typography>
@@ -53,25 +47,8 @@ const SignupForm = () => {
 						}}
 					/>
 				</div>
-				<Checkbox
-					label={
-						<Typography
-							variant="small"
-							color="gray"
-							className="flex items-center font-normal"
-						>
-							I agree the
-							<a
-								href="#"
-								className="font-medium transition-colors hover:text-gray-900"
-							>
-								&nbsp;Terms and Conditions
-							</a>
-						</Typography>
-					}
-					containerProps={{ className: "-ml-2.5" }}
-				/>
-				<Button className="mt-6" fullWidth>
+
+				<Button className="btn primary-btn mt-6" fullWidth>
 					sign up
 				</Button>
 				<Typography color="gray" className="mt-4 text-center font-normal">

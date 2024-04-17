@@ -9,10 +9,7 @@ import { admin, protect } from "../middlewares/authMddleware.js";
 
 const router = express.Router();
 
-router
-	.route("/")
-	.post(protect, admin, createAllowance)
-	.get(protect, getAllowances);
+router.route("/").post(createAllowance).get(getAllowances);
 
 router
 	.route("/:id")

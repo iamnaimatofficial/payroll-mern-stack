@@ -5,6 +5,7 @@ const InputField = ({ type, label, id, name, value, onChange, required }) => {
 		<div className="mb-4">
 			<label htmlFor={id} className="block text-sm font-medium text-gray-700">
 				{label}
+				{required && <span className="text-red-500 p-1">*</span>}
 			</label>
 			<input
 				type={type}

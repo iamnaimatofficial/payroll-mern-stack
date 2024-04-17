@@ -5,7 +5,7 @@ import PropTypes from "prop-types";
 const SidebarItem = (props) => {
 	const { to, icon: Icon, text } = props;
 	return (
-		<NavLink to={to} className="nav-link" activeClassName="active">
+		<NavLink to={to} className="nav-link" activeclassname="active">
 			<ListItem>
 				<ListItemPrefix>
 					<Icon className="h-5 w-5" />

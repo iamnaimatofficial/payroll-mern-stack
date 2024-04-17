@@ -1,5 +1,10 @@
 import { useState } from "react";
-import InputField from "../../components/form/InputField";
+import { Textarea } from "@material-tailwind/react";
+import {
+	EmployeeTypeOptions,
+	GenderOptions,
+} from "../../../utils/selectOptions";
+import InputField from "../shared/form/InputField";
 
 const CreateEmployee = () => {
 	const [formData, setFormData] = useState({
@@ -13,9 +18,9 @@ const CreateEmployee = () => {
 		phoneNumber: "",
 		whatsApp: "",
 		dob: "",
-		gender: "",
+		gender: "male",
 		entryDate: "",
-		status: "",
+		status: "active",
 		NTN: "",
 		designation: "",
 		scale: "",
@@ -24,6 +29,7 @@ const CreateEmployee = () => {
 	});
 
 	const handleChange = (e) => {
+		console.log(e.target.value);
 		const { name, value } = e.target;
 		setFormData((prevData) => ({
 			...prevData,
@@ -39,10 +45,10 @@ const CreateEmployee = () => {
 	return (
 		<form
 			onSubmit={handleSubmit}
-			className="w-full max-w-4xl mx-auto grid grid-cols-3 gap-4"
+			className="w-full max-w-4xl mx-auto flex flex-wrap justify-between items-center gap-4"
 		>
 			{/* First Row */}
-			<div className="col-span-3 sm:col-span-3 md:col-span-1">
+			<div className="flex-grow-1 ">
 				<InputField
 					label="Name"
 					type="text"
@@ -53,7 +59,7 @@ const CreateEmployee = () => {
 					required
 				/>
 			</div>
-			<div className="col-span-3 sm:col-span-3 md:col-span-1">
+			<div className="flex-grow-1 ">
 				<InputField
 					label="Father Name"
 					type="text"
@@ -64,7 +70,7 @@ const CreateEmployee = () => {
 					required
 				/>
 			</div>
-			<div className="col-span-3 sm:col-span-3 md:col-span-1">
+			<div className="flex-grow-1 ">
 				<InputField
 					label="Email"
 					type="email"
@@ -77,18 +83,8 @@ const CreateEmployee = () => {
 			</div>
 
 			{/* Second Row */}
-			<div className="col-span-3 sm:col-span-3 md:col-span-1">
-				<InputField
-					label="employeeType"
-					type="select"
-					id="employeeType"
-					name="employeeType"
-					value={formData.employeeType}
-					onChange={handleChange}
-					required
-				/>
-			</div>
-			<div className="col-span-3 sm:col-span-3 md:col-span-1">
+
+			<div className="flex-grow-1 ">
 				<InputField
 					label="Phone Number"
 					type="text"
@@ -99,7 +95,7 @@ const CreateEmployee = () => {
 					required
 				/>
 			</div>
-			<div className="col-span-3 sm:col-span-3 md:col-span-1">
+			<div className="flex-grow-1 ">
 				<InputField
 					label="Section"
 					type="select"
@@ -112,7 +108,7 @@ const CreateEmployee = () => {
 			</div>
 
 			{/* Third Row */}
-			<div className="col-span-3 sm:col-span-3 md:col-span-1">
+			<div className="flex-grow-1 ">
 				<InputField
 					label="Basic Pay"
 					type="text"
@@ -123,7 +119,7 @@ const CreateEmployee = () => {
 					required
 				/>
 			</div>
-			<div className="col-span-3 sm:col-span-3 md:col-span-1">
+			<div className="flex-grow-1 ">
 				<InputField
 					label="WhatsApp"
 					type="text"
@@ -134,86 +130,135 @@ const CreateEmployee = () => {
 					required
 				/>
 			</div>
-			<div className="col-span-3 sm:col-span-3 md:col-span-1">
+			<div className="flex-grow-1 ">
 				<InputField
-					label="dob"
-					type="email"
-					id="email"
-					name="email"
-					value={formData.email}
+					label="Date of Birth"
+					type="date"
+					id="dob"
+					name="dob"
+					value={formData.dob}
 					onChange={handleChange}
 					required
 				/>
 			</div>
 
 			{/* Forth Row */}
-			<div className="col-span-3 sm:col-span-3 md:col-span-1">
+			<div className="flex-grow-1 ">
+				<select
+					id="gender"
+					name="gender"
+					onChange={handleChange}
+					className="input-field"
+					required
+				>
+					<option value="" defaultValue={""}>
+						-- Select the gender --
+					</option>
+					{GenderOptions.map((gender) => (
+						<option key={gender.value} value={gender.value}>
+							{gender.label}
+						</option>
+					))}
+				</select>
+			</div>
+			<div className="flex-grow-1 ">
 				<InputField
-					label="Name"
-					type="text"
-					id="name"
-					name="name"
-					value={formData.name}
+					label="Entry Date"
+					type="date"
+					id="entryDate"
+					name="entryDate"
+					value={formData.entryDate}
 					onChange={handleChange}
 					required
 				/>
 			</div>
-			<div className="col-span-3 sm:col-span-3 md:col-span-1">
+			<div className="flex-grow-1 ">
 				<InputField
-					label="Father Name"
+					label="Status"
 					type="text"
-					id="fatherName"
-					name="fatherName"
-					value={formData.fatherName}
-					onChange={handleChange}
-					required
-				/>
-			</div>
-			<div className="col-span-3 sm:col-span-3 md:col-span-1">
-				<InputField
-					label="Email"
-					type="email"
-					id="email"
-					name="email"
-					value={formData.email}
+					id="status"
+					name="status"
+					value={formData.status}
 					onChange={handleChange}
 					required
 				/>
 			</div>
 
 			{/* Fifth Row */}
-			<div className="col-span-3 sm:col-span-3 md:col-span-1">
+			<div className="flex-grow-1 ">
 				<InputField
-					label="Name"
-					type="text"
-					id="name"
-					name="name"
-					value={formData.name}
+					label="NTN"
+					type="number"
+					id="NTN"
+					name="NTN"
+					value={formData.NTN}
 					onChange={handleChange}
 					required
 				/>
 			</div>
-			<div className="col-span-3 sm:col-span-3 md:col-span-1">
+			<div className="flex-grow-1 ">
 				<InputField
-					label="Father Name"
+					label="Designation"
 					type="text"
-					id="fatherName"
-					name="fatherName"
-					value={formData.fatherName}
+					id="designation"
+					name="designation"
+					value={formData.designation}
 					onChange={handleChange}
 					required
 				/>
 			</div>
-			<div className="col-span-3 sm:col-span-3 md:col-span-1">
+			<div className="flex-grow-1 ">
 				<InputField
-					label="Email"
-					type="email"
-					id="email"
-					name="email"
-					value={formData.email}
+					label="scale"
+					type="text"
+					id="scale"
+					name="scale"
+					value={formData.scale}
 					onChange={handleChange}
 					required
 				/>
+			</div>
+
+			{/* Sixth Row */}
+			<div className="flex-grow-1 ">
+				<Textarea
+					label="Permanent Address"
+					type="textarea"
+					id="permanentAddress"
+					name="permanentAddress"
+					value={formData.permanentAddress}
+					onChange={handleChange}
+					required
+				/>
+			</div>
+			<div className="flex-grow-1 ">
+				<InputField
+					label="Posting City"
+					type="text"
+					id="postingCity"
+					name="postingCity"
+					value={formData.postingCity}
+					onChange={handleChange}
+					required
+					color="blue"
+				/>
+			</div>
+			<div className="flex-grow-1 ">
+				<select
+					id="employeeType"
+					name="employeeType"
+					onChange={handleChange}
+					className="input-field"
+				>
+					<option value="" disabled defaultValue={""}>
+						Select the employee type
+					</option>
+					{EmployeeTypeOptions.map((employeeType) => (
+						<option key={employeeType.value} value={employeeType.value}>
+							{employeeType.label}
+						</option>
+					))}
+				</select>
 			</div>
 
 			<div className="col-span-3">

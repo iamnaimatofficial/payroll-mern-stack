@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 const SigninForm = () => {
 	return (
-		<Card color="transparent" shadow={false}>
+		<Card color="white" shadow={true} className="rounded p-4 ">
 			<Typography variant="h4" color="blue-gray">
 				Sign In
 			</Typography>
@@ -37,8 +37,8 @@ const SigninForm = () => {
 					/>
 				</div>
 
-				<Button className="mt-6" fullWidth>
-					sign in
+				<Button className="btn primary-btn mt-6" fullWidth>
+					Sign in
 				</Button>
 				<Typography color="gray" className="mt-4 text-center font-normal">
 					Don not have an account?{" "}

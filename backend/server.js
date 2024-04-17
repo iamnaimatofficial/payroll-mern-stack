@@ -1,4 +1,5 @@
 import express from "express";
+import cors from "cors";
 import * as dotenv from "dotenv";
 import connectDB from "./config/db.js";
 import path from "path";
@@ -27,6 +28,8 @@ const PORT = process.env.PORT || 5000;
 connectDB();
 
 const app = express();
+
+app.use(cors());
 
 // This is show the api calls in the console
 if (process.env.NODE_ENV === "development") {

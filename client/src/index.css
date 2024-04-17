@@ -54,12 +54,12 @@ input {
 		@apply mt-1 p-2 border-2 border-gray-300 rounded-md w-full;
 	}
 	.btn {
-		@apply py-2 px-6 rounded-full transition duration-200 ease-out;
+		@apply py-4 px-8 rounded-full transition duration-200 ease-out font-semibold;
 	}
 	.primary-btn {
 		@apply bg-green-500 text-white hover:bg-green-600;
 	}
 	.secondary-btn {
-		@apply bg-blue-gray-100 text-black hover:bg-blue-gray-200;
+		@apply bg-blue-gray-100 text-gray-900 hover:bg-blue-gray-200;
 	}
 }

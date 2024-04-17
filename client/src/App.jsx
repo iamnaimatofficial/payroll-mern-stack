@@ -17,7 +17,7 @@ import Payroll from "./_root/pages/Payroll";
 import Allowances from "./_root/pages/Allowances";
 import Deductions from "./_root/pages/Deductions";
 import Designations from "./_root/pages/Designations";
-import CreateEmployee from "./_root/pages/CreateEmployee";
+import CreateEmployee from "./components/employee/CreateEmployee";
 
 function App() {
 	return (

@@ -1,5 +1,6 @@
 import "./App.css";
 import { Route, Routes } from "react-router-dom";
+import { Toaster } from "react-hot-toast";
 
 // Auth Layout and Pages
 import AuthLayout from "./_auth/AuthLayout";
@@ -22,6 +23,7 @@ import CreateEmployee from "./components/employee/CreateEmployee";
 function App() {
 	return (
 		<>
+			<Toaster />
 			<main className="">
 				<Routes>
 					{/* Public Routes */}

@@ -40,4 +40,10 @@ export const allowancesApi = apiSlice.injectEndpoints({
 	}),
 });
 
-export const { useGetAllowancesQuery } = allowancesApi;
+export const {
+	useGetAllowancesQuery,
+	useGetAllowanceDetailsQuery,
+	useDeleteAllowanceMutation,
+	useCreateAllowanceMutation,
+	useUpdateAllowanceMutation,
+} = allowancesApi;

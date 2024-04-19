@@ -1,8 +1,5 @@
-
 const Scales = () => {
-  return (
-    <div>Scales</div>
-  )
-}
+	return <div>Scales</div>;
+};
 
-export default Scales
+export default Scales;

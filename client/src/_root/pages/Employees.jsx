@@ -9,6 +9,7 @@ const Employees = () => {
 			<Link to="/create-employee" className="btn secondary-btn">
 				Cancel
 			</Link>
+			<button className="btn primary-btn">check</button>
 		</div>
 	);
 };

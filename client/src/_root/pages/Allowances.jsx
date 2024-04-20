@@ -1,16 +1,15 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
 	useCreateAllowanceMutation,
 	useGetAllowancesQuery,
 } from "../../query/services/allowancesApi";
-import InputModal from "../../components/shared/form/InputModal";
 import TableView from "../../components/shared/TableView";
 import Loader from "../../components/shared/Loader";
 import toast from "react-hot-toast";
+import classNames from "classnames";
 
 const Allowances = () => {
 	const [name, setName] = useState("");
-	const [show, setShow] = useState(false);
 
 	const {
 		data: allowances,
@@ -30,11 +29,21 @@ const Allowances = () => {
 		},
 	] = useCreateAllowanceMutation();
 
-	console.log(createAllowanceError);
-	console.log(isCreateAllowanceError);
-
-	const handleClose = () => setShow(false);
-	const handleShowInput = () => setShow(true);
+	useEffect(() => {
+		if (isCreateAllowanceSuccess) {
+			toast.success("Allowance created successfully.");
+			refetchAllowances(); // Refetch allowances data after successful creation
+		} else if (isCreateAllowanceError && createAllowanceError?.data?.message) {
+			toast.error(
+				`${createAllowanceError.status}: ${createAllowanceError.data.message}`
+			);
+		}
+	}, [
+		createAllowanceError,
+		isCreateAllowanceError,
+		isCreateAllowanceSuccess,
+		refetchAllowances,
+	]);
 
 	const handleSubmit = async (e) => {
 		e.preventDefault();
@@ -43,34 +52,14 @@ const Allowances = () => {
 		try {
 			await createAllowance({ name });
 			setName("");
-			handleClose();
-			if (isCreateAllowanceSuccess) {
-				refetchAllowances(); // Refetch allowances data after successful creation
-				toast.success("Allowance created successfully.");
-			}
-		} catch (error) {
-			console.error("Error creating allowance:", error);
+		} catch (err) {
+			console.error("Error creating allowance:", err);
+			toast.error("Error creating allowance");
 		}
 	};
 
-	if (createAllowanceError?.data?.message) {
-		toast.error(
-			`${createAllowanceError.status}: ${createAllowanceError.data.message}`
-		);
-	}
-
-	if (isAllowancesError)
-		return (
-			<div className="text-red-400 text-center min-w-full m-auto">
-				Error: {allowancesError.message}
-			</div>
-		);
-
 	return (
 		<>
-			<button onClick={handleShowInput} className="btn primary-btn">
-				Add Allowance
-			</button>
 			{isCreatingAllowance && <Loader />}
 			{isAllowancesLoading ? (
 				<Loader />
@@ -80,15 +69,44 @@ const Allowances = () => {
 				</div>
 			) : (
 				<>
+					<div className="m-auto bg-white rounded-lg overflow-hidden shadow-md sm:my-6 sm:max-w-lg sm:w-full">
+						<form
+							onSubmit={handleSubmit}
+							className="flex items-center justify-center"
+						>
+							<div className="bg-white flex-grow px-4 pt-2 pb-4 sm:p-6 sm:pb-4">
+								<div className="mb-4">
+									<label
+										className="block text-gray-700 text-sm font-bold mb-2"
+										htmlFor="name"
+									>
+										Allowance
+									</label>
+									<input
+										className={classNames(
+											"shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+										)}
+										id="name"
+										type="text"
+										placeholder="enter the allowance name"
+										autoFocus
+										value={name}
+										onChange={(e) => setName(e.target.value)}
+									/>
+								</div>
+							</div>
+							<div className="bg-gray-50 px-4 py-3 mt-5 sm:px-6">
+								<button
+									type="submit"
+									className="w-full sm:w-auto btn primary-btn"
+								>
+									Add
+								</button>
+							</div>
+						</form>
+					</div>
+					<div className="border mx-8 border-gray-200"></div>
 					<TableView data={allowances?.doc || []} />
-					<InputModal
-						name={name}
-						setName={setName}
-						taskName={"Allowance"}
-						show={show}
-						handleClose={handleClose}
-						submitHandler={handleSubmit}
-					/>
 				</>
 			)}
 		</>

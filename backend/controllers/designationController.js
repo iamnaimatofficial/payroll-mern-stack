@@ -1,5 +1,5 @@
 import Designation from "../models/designationModel.js";
-import { createOne, deleteOne, getAll, getOne } from "./handleFactory.js";
+import { createOne, deleteOne, getAll, getOne, updateOne } from "./handleFactory.js";
 
 // @desc   Create Designation
 // @route  POST /Designation
@@ -20,3 +20,8 @@ export const deleteDesignation = deleteOne(Designation);
 // @route  GET /designations/:id
 // @access Private/Admin
 export const getDesignationById = getOne(Designation);
+
+// @desc   Update the Designation by id
+// @route  PUT /designations/:id
+// @access Private/Admin
+export const updateDesignation = updateOne(Designation);

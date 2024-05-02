@@ -27,4 +27,7 @@ export const deleteScale = deleteOne(Scale);
 // @access Private/Admin
 export const getScaleById = getOne(Scale);
 
+// @desc   Update the scale by id
+// @route  PUT /scales/:id
+// @access Private/Admin
 export const updateScale = updateOne(Scale);

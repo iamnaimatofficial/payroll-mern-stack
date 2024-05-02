@@ -1,5 +1,11 @@
 import Deduction from "../models/deductionModel.js";
-import { createOne, deleteOne, getAll, getOne } from "./handleFactory.js";
+import {
+	createOne,
+	deleteOne,
+	getAll,
+	getOne,
+	updateOne,
+} from "./handleFactory.js";
 
 // @desc   Create Deduction
 // @route  POST /deduction
@@ -20,3 +26,8 @@ export const deleteDeduction = deleteOne(Deduction);
 // @route  GET /deductions/:id
 // @access Private/Admin
 export const getDeductionById = getOne(Deduction);
+
+// @desc   Update the Deduction by id
+// @route  PUT /deductions/:id
+// @access Private/Admin
+export const updateDeduction = updateOne(Deduction);

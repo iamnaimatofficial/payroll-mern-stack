@@ -4,6 +4,7 @@ import {
 	deleteDesignation,
 	getDesignationById,
 	getDesignations,
+	updateDesignation,
 } from "../controllers/designationController.js";
 import { admin, protect } from "../middlewares/authMddleware.js";
 
@@ -14,6 +15,7 @@ router.route("/").post(protect, admin, createDesignation).get(getDesignations);
 router
 	.route("/:id")
 	.delete(protect, admin, deleteDesignation)
-	.get(protect, getDesignationById);
+	.get(protect, getDesignationById)
+	.put(updateDesignation);
 
 export default router;

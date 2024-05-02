@@ -4,6 +4,7 @@ import {
 	deleteAllowance,
 	getAllowanceById,
 	getAllowances,
+	updateAllowance,
 } from "../controllers/allowanceController.js";
 import { admin, protect } from "../middlewares/authMddleware.js";
 
@@ -13,7 +14,8 @@ router.route("/").post(createAllowance).get(getAllowances);
 
 router
 	.route("/:id")
-	.delete(protect, admin, deleteAllowance)
-	.get(protect, getAllowanceById);
+	.delete(deleteAllowance)
+	.get(protect, getAllowanceById)
+	.put(updateAllowance);
 
 export default router;

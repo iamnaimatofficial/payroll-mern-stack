@@ -1,16 +1,19 @@
 import { useEffect, useState } from "react";
-import {
-	useCreateAllowanceMutation,
-	useGetAllowancesQuery,
-} from "../../query/services/allowancesApi";
+import toast from "react-hot-toast";
+import CreationForm from "./../../components/shared/form/CreationForm";
 import TableView from "../../components/shared/TableView";
 import Loader from "../../components/shared/Loader";
-import toast from "react-hot-toast";
-import classNames from "classnames";
+
+import {
+	useCreateAllowanceMutation,
+	useDeleteAllowanceMutation,
+	useGetAllowancesQuery,
+} from "../../query/services/allowancesApi";
+import { Button } from "@material-tailwind/react";
+import { FaPlus } from "react-icons/fa";
 
 const Allowances = () => {
-	const [name, setName] = useState("");
-
+	const [deleteAllowance] = useDeleteAllowanceMutation();
 	const {
 		data: allowances,
 		isLoading: isAllowancesLoading,
@@ -30,9 +33,10 @@ const Allowances = () => {
 	] = useCreateAllowanceMutation();
 
 	useEffect(() => {
-		if (isCreateAllowanceSuccess) {
+		if (isCreateAllowanceSuccess && !isCreateAllowanceError) {
 			toast.success("Allowance created successfully.");
-			refetchAllowances(); // Refetch allowances data after successful creation
+			// Refetch allowances data after successful creation
+			refetchAllowances();
 		} else if (isCreateAllowanceError && createAllowanceError?.data?.message) {
 			toast.error(
 				`${createAllowanceError.status}: ${createAllowanceError.data.message}`
@@ -45,70 +49,67 @@ const Allowances = () => {
 		refetchAllowances,
 	]);
 
-	const handleSubmit = async (e) => {
-		e.preventDefault();
-		if (!name.trim()) return;
+	const [isModalOpen, setIsModalOpen] = useState(false);
 
-		try {
-			await createAllowance({ name });
-			setName("");
-		} catch (err) {
-			console.error("Error creating allowance:", err);
-			toast.error("Error creating allowance");
-		}
+	// Function to open the modal
+	const openModal = () => {
+		setIsModalOpen(true);
 	};
+
+	const closeModal = () => {
+		setIsModalOpen(false);
+	};
+
+	if (isCreatingAllowance || isAllowancesLoading) {
+		return <Loader />;
+	}
+
+	if (isAllowancesError || allowancesError) {
+		return (
+			<div className="text-red-400 text-center min-w-full m-auto">
+				Error: {allowancesError.message}
+			</div>
+		);
+	}
 
 	return (
 		<>
-			{isCreatingAllowance && <Loader />}
-			{isAllowancesLoading ? (
-				<Loader />
-			) : isAllowancesError ? (
-				<div className="text-red-400 text-center min-w-full m-auto">
-					Error: {allowancesError.message}
-				</div>
-			) : (
-				<>
-					<div className="m-auto bg-white rounded-lg overflow-hidden shadow-md sm:my-6 sm:max-w-lg sm:w-full">
-						<form
-							onSubmit={handleSubmit}
-							className="flex items-center justify-center"
-						>
-							<div className="bg-white flex-grow px-4 pt-2 pb-4 sm:p-6 sm:pb-4">
-								<div className="mb-4">
-									<label
-										className="block text-gray-700 text-sm font-bold mb-2"
-										htmlFor="name"
-									>
-										Allowance
-									</label>
-									<input
-										className={classNames(
-											"shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-										)}
-										id="name"
-										type="text"
-										placeholder="enter the allowance name"
-										autoFocus
-										value={name}
-										onChange={(e) => setName(e.target.value)}
-									/>
-								</div>
-							</div>
-							<div className="bg-gray-50 px-4 py-3 mt-5 sm:px-6">
-								<button
-									type="submit"
-									className="w-full sm:w-auto btn primary-btn"
-								>
-									Add
-								</button>
-							</div>
-						</form>
+			<div className="flex justify-between items-center mb-4 mx-8">
+				<h1 className="text-4xl text-green-600 font-bold ">Allowances</h1>
+				<Button
+					variant="gradient"
+					color="green"
+					onClick={openModal}
+					className="flex items-center justify-center gap-2"
+				>
+					<FaPlus className="h-5 w-5" />
+					<span>Add Allowance</span>
+				</Button>
+			</div>
+
+			<div>
+				<div className="border mx-8 border-gray-200"></div>
+				{allowances && allowances?.doc?.length > 0 ? (
+					<TableView
+						data={allowances?.doc || []}
+						refetch={refetchAllowances}
+						deleteItem={deleteAllowance}
+					/>
+				) : (
+					<div className="p-8">
+						<h3 className="text-2xl text-blue-gray-800 bg-blue-gray-50 p-4">
+							Allowances not found in database!
+						</h3>
 					</div>
-					<div className="border mx-8 border-gray-200"></div>
-					<TableView data={allowances?.doc || []} />
-				</>
-			)}
+				)}
+			</div>
+
+			<CreationForm
+				create={createAllowance}
+				task="Allowance"
+				isOpen={isModalOpen}
+				onClose={closeModal}
+			/>
 		</>
 	);
 };

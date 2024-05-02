@@ -1,4 +1,4 @@
-import { Card, Typography, List } from "@material-tailwind/react";
+import { Typography, List } from "@material-tailwind/react";
 import {
 	FaChartBar,
 	FaUsers,
@@ -27,7 +27,9 @@ const sidebarItems = [
 
 const LeftSidebar = () => {
 	return (
-		<Card className="min-h-screen w-[20rem] p-4 shadow-xl shadow-blue-gray-900/5">
+		<div
+			className={`fixed top-0 left-0 h-screen w-[18rem] bg-gray-100 text-gray-50 transition-all duration-300 shadow-sm`}
+		>
 			<div className="mb-2 p-4 flex items-center gap-2">
 				<img src={Logo} alt="logo" width={48} height={48} />
 				<Typography
@@ -48,7 +50,7 @@ const LeftSidebar = () => {
 					/>
 				))}
 			</List>
-		</Card>
+		</div>
 	);
 };
 

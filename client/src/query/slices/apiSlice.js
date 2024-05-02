@@ -7,6 +7,13 @@ const baseQuery = fetchBaseQuery({
 export const apiSlice = createApi({
 	baseQuery,
 	credentials: "include",
-	tagTypes: ["Allowance", "User"],
+	tagTypes: [
+		"Allowance",
+		"Deduction",
+		"Designation",
+		"Scale",
+		"Section",
+		"User",
+	],
 	endpoints: () => ({}),
 });

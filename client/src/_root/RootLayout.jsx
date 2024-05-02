@@ -3,12 +3,14 @@ import LeftSidebar from "../components/sidebar/LeftSidebar";
 
 const RootLayout = () => {
 	return (
-		<div className="flex min-h-screen">
+		<div className="flex justify-center w-full gap-4 h-screen">
 			<LeftSidebar />
 
-			<section className="flex-1 overflow-y-auto mt-3 p-4">
-				<Outlet />
-			</section>
+			<div className="flex flex-col flex-1 p-10 w-4/6">
+				<div className="ml-[18rem]">
+					<Outlet />
+				</div>
+			</div>
 		</div>
 	);
 };

@@ -1,5 +1,11 @@
 import Allowance from "../models/allowanceModel.js";
-import { createOne, deleteOne, getAll, getOne } from "./handleFactory.js";
+import {
+	createOne,
+	deleteOne,
+	getAll,
+	getOne,
+	updateOne,
+} from "./handleFactory.js";
 
 // @desc   Create Allowance
 // @route  POST /allowance
@@ -20,3 +26,8 @@ export const deleteAllowance = deleteOne(Allowance);
 // @route  GET /allowances/:id
 // @access Private/Admin
 export const getAllowanceById = getOne(Allowance);
+
+// @desc   Update the allowance by id
+// @route  PUT /allowances/:id
+// @access Private/Admin
+export const updateAllowance = updateOne(Allowance);

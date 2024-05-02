@@ -32,7 +32,7 @@ export const allowancesApi = apiSlice.injectEndpoints({
 		}),
 		deleteAllowance: builder.mutation({
 			query: (id) => ({
-				url: `${ALLOWANCES_URL}/:${id}`,
+				url: `${ALLOWANCES_URL}/${id}`,
 				method: "DELETE",
 			}),
 			keepUnusedDataFor: 5,

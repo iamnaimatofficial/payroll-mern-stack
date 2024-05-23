@@ -3,7 +3,18 @@ import { BASE_URL } from "./../../../utils/constants";
 
 const baseQuery = fetchBaseQuery({
 	baseUrl: BASE_URL,
+	prepareHeaders: (headers) => {
+		const userInfo = localStorage.getItem("userInfo");
+		const user = JSON.parse(userInfo);
+
+		if (user) {
+			headers.set("Authorization", `Bearer ${user?.token}`);
+		}
+
+		return headers;
+	},
 });
+
 export const apiSlice = createApi({
 	baseQuery,
 	credentials: "include",
@@ -14,6 +25,7 @@ export const apiSlice = createApi({
 		"Scale",
 		"Section",
 		"User",
+		"Employee",
 	],
 	endpoints: () => ({}),
 });

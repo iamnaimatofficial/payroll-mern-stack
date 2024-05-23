@@ -6,7 +6,6 @@ const employeeDetailsSchema = new mongoose.Schema(
 		name: { type: String, required: true },
 		fatherName: { type: String, required: true },
 		employeeType: { type: String, required: true },
-		personnelNumber: { type: Number, required: true, unique: true },
 		section: {
 			type: mongoose.Schema.Types.ObjectId,
 			ref: "Section",

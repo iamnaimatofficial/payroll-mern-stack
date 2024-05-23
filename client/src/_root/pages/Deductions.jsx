@@ -1,16 +1,20 @@
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import classNames from "classnames";
+import { Button } from "@material-tailwind/react";
+import { FaPlus } from "react-icons/fa";
+
 import TableView from "../../components/shared/TableView";
 import Loader from "../../components/shared/Loader";
+import CreationForm from "../../components/shared/form/CreationForm";
 
 import {
 	useCreateDeductionMutation,
+	useDeleteDeductionMutation,
 	useGetDeductionsQuery,
 } from "../../query/services/deductionApi";
 
 const Deductions = () => {
-	const [name, setName] = useState("");
+	const [deleteDeduction, deletingFetchState] = useDeleteDeductionMutation();
 
 	const {
 		data: deductions,
@@ -19,8 +23,6 @@ const Deductions = () => {
 		error: deductionsError,
 		refetch: refetchDeductions,
 	} = useGetDeductionsQuery({});
-
-	console.log(deductions);
 
 	const [
 		createDeduction,
@@ -49,70 +51,67 @@ const Deductions = () => {
 		refetchDeductions,
 	]);
 
-	const handleSubmit = async (e) => {
-		e.preventDefault();
-		if (!name.trim()) return;
+	const [isModalOpen, setIsModalOpen] = useState(false);
 
-		try {
-			await createDeduction({ name });
-			setName("");
-		} catch (err) {
-			console.error("Error creating deduction:", err);
-			toast.error("Error creating deduction");
-		}
+	// Function to open the modal
+	const openModal = () => {
+		setIsModalOpen(true);
 	};
+
+	const closeModal = () => {
+		setIsModalOpen(false);
+	};
+
+	if (isCreatingDeduction || isDeductionsLoading) {
+		return <Loader />;
+	}
+
+	if (isDeductionsError || deductionsError) {
+		return (
+			<div className="text-red-400 text-center min-w-full m-auto">
+				Error: {deductionsError.message}
+			</div>
+		);
+	}
 
 	return (
 		<>
-			{isCreatingDeduction && <Loader />}
-			{isDeductionsLoading ? (
-				<Loader />
-			) : isDeductionsError ? (
-				<div className="text-red-400 text-center min-w-full m-auto">
-					Error: {deductionsError.message}
-				</div>
-			) : (
-				<>
-					<div className="m-auto bg-white rounded-lg overflow-hidden shadow-md sm:my-6 sm:max-w-lg sm:w-full">
-						<form
-							onSubmit={handleSubmit}
-							className="flex items-center justify-center"
-						>
-							<div className="bg-white flex-grow px-4 pt-2 pb-4 sm:p-6 sm:pb-4">
-								<div className="mb-4">
-									<label
-										className="block text-gray-700 text-sm font-bold mb-2"
-										htmlFor="name"
-									>
-										Deduction
-									</label>
-									<input
-										className={classNames(
-											"shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-										)}
-										id="name"
-										type="text"
-										placeholder="enter the deduction name"
-										autoFocus
-										value={name}
-										onChange={(e) => setName(e.target.value)}
-									/>
-								</div>
-							</div>
-							<div className="bg-gray-50 px-4 py-3 mt-5 sm:px-6">
-								<button
-									type="submit"
-									className="w-full sm:w-auto btn primary-btn"
-								>
-									Add
-								</button>
-							</div>
-						</form>
+			<div className="flex justify-between items-center mb-4 mx-8 border-b-2 py-3">
+				<h1 className="text-4xl text-green-600 font-bold ">Deductions</h1>
+				<Button
+					variant="gradient"
+					color="green"
+					onClick={openModal}
+					className="flex items-center justify-center gap-2"
+				>
+					<FaPlus className="h-5 w-5" />
+					<span>Add Deduction</span>
+				</Button>
+			</div>
+
+			<div>
+				{deductions && deductions?.doc?.length > 0 ? (
+					<TableView
+						data={deductions?.doc || []}
+						refetch={refetchDeductions}
+						deleteItem={deleteDeduction}
+						deletingFetchState={deletingFetchState}
+					/>
+				) : (
+					<div className="p-8">
+						<h3 className="text-2xl text-blue-gray-800 bg-blue-gray-50 p-4">
+							Deductions not found in database!
+						</h3>
 					</div>
-					<div className="border mx-8 border-gray-200"></div>
-					<TableView data={deductions?.doc || []} />
-				</>
-			)}
+				)}
+			</div>
+
+			<CreationForm
+				create={createDeduction}
+				task="Deduction"
+				isOpen={isModalOpen}
+				onClose={closeModal}
+			/>
 		</>
 	);
 };

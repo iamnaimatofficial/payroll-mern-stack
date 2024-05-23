@@ -17,10 +17,7 @@ import {
 
 const router = express.Router();
 
-router
-	.route("/")
-	.post(protect, admin, createEmployee)
-	.get(protect, getEmployees);
+router.route("/").post(createEmployee).get(getEmployees);
 
 router.route("/all").get(protect, getAllEmployeesData);
 
@@ -33,7 +30,7 @@ router
 
 router
 	.route("/:id")
-	.delete(protect, admin, deleteEmployees)
+	.delete(deleteEmployees)
 	.get(protect, getEmployeeById)
 	.put(protect, admin, updateEmployee);
 

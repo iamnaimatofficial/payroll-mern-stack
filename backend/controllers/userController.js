@@ -1,5 +1,5 @@
-import asyncHandler from "express-async-handler";
 import User from "../models/userModel.js";
+import catchAsync from "../utils/catchAsync.js";
 import generateTokens from "../utils/generateTokens.js";
 import { deleteOne, getAll, getOne, updateOne } from "./handleFactory.js";
 
@@ -7,11 +7,13 @@ import { deleteOne, getAll, getOne, updateOne } from "./handleFactory.js";
 // @route  POST /users/login
 // @access Public
 
-export const userAuth = asyncHandler(async (req, res) => {
+export const userAuth = catchAsync(async (req, res) => {
 	const { email, password } = req.body;
 
 	const user = await User.findOne({ email });
 
+	console.log(user);
+	console.log({ email, password });
 	if (user && (await user.matchPassword(password))) {
 		res.json({
 			_id: user._id,
@@ -30,7 +32,7 @@ export const userAuth = asyncHandler(async (req, res) => {
 // @route  POST /users
 // @access Public
 
-export const registerUser = asyncHandler(async (req, res) => {
+export const registerUser = catchAsync(async (req, res) => {
 	const { name, email, password } = req.body;
 
 	const userExisit = await User.findOne({ email });
@@ -64,7 +66,7 @@ export const registerUser = asyncHandler(async (req, res) => {
 // @route  GET /users/profile
 // @access Private
 
-export const getUserProfile = asyncHandler(async (req, res) => {
+export const getUserProfile = catchAsync(async (req, res) => {
 	const user = await User.findById(req.user._id);
 
 	if (user) {
@@ -84,7 +86,7 @@ export const getUserProfile = asyncHandler(async (req, res) => {
 // @route  PUT /users/profile
 // @access Private
 
-export const updateUserProfile = asyncHandler(async (req, res) => {
+export const updateUserProfile = catchAsync(async (req, res) => {
 	const user = await User.findById(req.user._id);
 
 	if (user) {
@@ -129,7 +131,7 @@ export const getUserById = getOne(User);
 // // @route  PUT /users/:id
 // // @access Private
 export const updateUser = updateOne(User);
-// export const updateUser = asyncHandler(async (req, res) => {
+// export const updateUser =catchAsync(async (req, res) => {
 // 	const user = await User.findById(req.params.id);
 
 // 	if (user) {

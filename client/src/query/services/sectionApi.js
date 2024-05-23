@@ -18,13 +18,13 @@ export const sectionsApi = apiSlice.injectEndpoints({
 		}),
 		getSectionDetails: builder.query({
 			query: (id) => ({
-				url: `${SECTIONS_URL}/:${id}`,
+				url: `${SECTIONS_URL}/${id}`,
 			}),
 			keepUnusedDataFor: 5,
 		}),
 		updateSection: builder.mutation({
 			query: (section) => ({
-				url: `${SECTIONS_URL}/:${section._id}`,
+				url: `${SECTIONS_URL}/${section._id}`,
 				method: "PUT",
 				body: section,
 			}),
@@ -32,7 +32,7 @@ export const sectionsApi = apiSlice.injectEndpoints({
 		}),
 		deleteSection: builder.mutation({
 			query: (id) => ({
-				url: `${SECTIONS_URL}/:${id}`,
+				url: `${SECTIONS_URL}/${id}`,
 				method: "DELETE",
 			}),
 			keepUnusedDataFor: 5,

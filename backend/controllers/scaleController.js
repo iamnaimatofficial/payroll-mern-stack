@@ -1,4 +1,5 @@
 import Scale from "../models/scaleModel.js";
+import catchAsync from "../utils/catchAsync.js";
 import {
 	createOne,
 	deleteOne,
@@ -10,7 +11,18 @@ import {
 // @desc   Create Scale
 // @route  POST /Scale
 // @access Private
-export const createScale = createOne(Scale);
+export const createScale = catchAsync(async (req, res, next) => {
+	const { name } = req.body;
+	console.log(req.body);
+	const newScale = `BPS-${name}`;
+
+	const doc = await Scale.create({ name: newScale });
+
+	res.status(201).json({
+		status: "success",
+		doc,
+	});
+});
 
 // @desc   Get all scales
 // @route  GET /scales

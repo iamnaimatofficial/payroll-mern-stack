@@ -4,6 +4,7 @@ import AppError from "./../utils/appError.js";
 
 export const deleteOne = (Model) =>
 	catchAsync(async (req, res, next) => {
+		console.log(req);
 		const doc = await Model.findByIdAndDelete(req.params.id);
 
 		if (!doc) {

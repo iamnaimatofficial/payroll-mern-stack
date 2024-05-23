@@ -18,13 +18,13 @@ export const designationsApi = apiSlice.injectEndpoints({
 		}),
 		getDesignationDetails: builder.query({
 			query: (id) => ({
-				url: `${DESIGNATIONS_URL}/:${id}`,
+				url: `${DESIGNATIONS_URL}/${id}`,
 			}),
 			keepUnusedDataFor: 5,
 		}),
 		updateDesignation: builder.mutation({
 			query: (designation) => ({
-				url: `${DESIGNATIONS_URL}/:${designation._id}`,
+				url: `${DESIGNATIONS_URL}/${designation._id}`,
 				method: "PUT",
 				body: designation,
 			}),
@@ -32,7 +32,7 @@ export const designationsApi = apiSlice.injectEndpoints({
 		}),
 		deleteDesignation: builder.mutation({
 			query: (id) => ({
-				url: `${DESIGNATIONS_URL}/:${id}`,
+				url: `${DESIGNATIONS_URL}/${id}`,
 				method: "DELETE",
 			}),
 			keepUnusedDataFor: 5,

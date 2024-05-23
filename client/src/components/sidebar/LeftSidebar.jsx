@@ -1,34 +1,29 @@
-import { Typography, List } from "@material-tailwind/react";
 import {
-	FaChartBar,
-	FaUsers,
-	FaThList,
-	FaIdBadge,
-	FaBalanceScale,
-	FaMoneyBill,
-	FaMoneyCheckAlt,
-	FaMoneyBillWave,
-	FaMoneyBillAlt,
-} from "react-icons/fa";
+	Typography,
+	List,
+	ListItem,
+	ListItemPrefix,
+} from "@material-tailwind/react";
 import SidebarItem from "./SidebarItem";
 import Logo from "../../assets/bise-logo.png";
+import { PropTypes, arrayOf } from "prop-types";
+import { FaSignOutAlt } from "react-icons/fa";
+import { useDispatch } from "react-redux";
+import { logout } from "../../query/slices/authSlice";
+import { useNavigate } from "react-router-dom";
 
-const sidebarItems = [
-	{ to: "/", icon: FaChartBar, text: "Dashboard" },
-	{ to: "/employees", icon: FaUsers, text: "Employees" },
-	{ to: "/sections", icon: FaThList, text: "Sections" },
-	{ to: "/designations", icon: FaIdBadge, text: "Designations" },
-	{ to: "/scales", icon: FaBalanceScale, text: "Scales" },
-	{ to: "/allowances", icon: FaMoneyBill, text: "Allowances" },
-	{ to: "/deductions", icon: FaMoneyCheckAlt, text: "Deductions" },
-	{ to: "/wages", icon: FaMoneyBillWave, text: "Wages" },
-	{ to: "/payroll", icon: FaMoneyBillAlt, text: "Payroll" },
-];
+const LeftSidebar = ({ sidebarItems }) => {
+	const dispatch = useDispatch();
+	const navigate = useNavigate();
 
-const LeftSidebar = () => {
+	const logoutHandler = () => {
+		dispatch(logout());
+		navigate("/auth/sign-in");
+	};
+
 	return (
 		<div
-			className={`fixed top-0 left-0 h-screen w-[18rem] bg-gray-100 text-gray-50 transition-all duration-300 shadow-sm`}
+			className={`fixed top-0 left-0 h-screen w-[18rem] bg-gray-100 text-gray-50 transition-all duration-300 shadow-sm  overflow-y-auto`}
 		>
 			<div className="mb-2 p-4 flex items-center gap-2">
 				<img src={Logo} alt="logo" width={48} height={48} />
@@ -40,18 +35,32 @@ const LeftSidebar = () => {
 					Bise dik payroll
 				</Typography>
 			</div>
-			<List>
-				{sidebarItems.map((item, index) => (
-					<SidebarItem
-						key={index}
-						to={item.to}
-						icon={item.icon}
-						text={item.text}
-					/>
-				))}
+			<List className="flex flex-col justify-between">
+				<div>
+					{sidebarItems?.map((item, index) => (
+						<SidebarItem
+							key={index}
+							to={item.link}
+							icon={item.icon}
+							text={item.text}
+						/>
+					))}
+				</div>
+
+				{/* Logout Button */}
+				<ListItem onClick={logoutHandler}>
+					<ListItemPrefix>
+						<FaSignOutAlt className="h-5 w-5" />
+					</ListItemPrefix>
+					Logout
+				</ListItem>
 			</List>
 		</div>
 	);
+};
+
+LeftSidebar.propTypes = {
+	sidebarItems: arrayOf(PropTypes.object).isRequired,
 };
 
 export default LeftSidebar;

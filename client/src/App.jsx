@@ -4,8 +4,8 @@ import { Toaster } from "react-hot-toast";
 
 // Auth Layout and Pages
 import AuthLayout from "./_auth/AuthLayout";
-import SignupForm from "./_auth/forms/SigupForm";
-import SigninForm from "./_auth/forms/SiginForm";
+import SignUpForm from "./_auth/forms/SignUpForm";
+import SignInForm from "./_auth/forms/SignInForm";
 
 // Root Layout and Pages
 import RootLayout from "./_root/RootLayout";
@@ -18,7 +18,7 @@ import Payroll from "./_root/pages/Payroll";
 import Allowances from "./_root/pages/Allowances";
 import Deductions from "./_root/pages/Deductions";
 import Designations from "./_root/pages/Designations";
-import CreateEmployee from "./components/employee/CreateEmployee";
+import CreateEmployee from "./_root/pages/CreateEmployee";
 
 function App() {
 	return (
@@ -28,8 +28,8 @@ function App() {
 				<Routes>
 					{/* Public Routes */}
 					<Route element={<AuthLayout />}>
-						<Route path="/sign-up" element={<SignupForm />} />
-						<Route path="/sign-in" element={<SigninForm />} />
+						<Route path="/auth/sign-up" element={<SignUpForm />} />
+						<Route path="/auth/sign-in" element={<SignInForm />} />
 					</Route>
 
 					{/* Private Routes */}

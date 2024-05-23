@@ -25,7 +25,7 @@ const DeleteConfirmationModal = ({ isOpen, onClose, onDelete }) => {
 };
 
 DeleteConfirmationModal.propTypes = {
-	isOpen: PropTypes.boolean,
+	isOpen: PropTypes.bool,
 	onClose: PropTypes.func.isRequired,
 	onDelete: PropTypes.func.isRequired,
 };

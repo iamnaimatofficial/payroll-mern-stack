@@ -1,14 +1,15 @@
-import PropTypes from "prop-types";
+import PropTypes, { arrayOf } from "prop-types";
 import { FaEdit, FaTrashAlt } from "react-icons/fa";
 import DeleteConfirmationModal from "../DeleteConfirmationModal";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 
-const TableView = ({ data, deleteItem, refetch }) => {
+const TableView = ({ data, deleteItem, refetch, deletingFetchState }) => {
 	const [deleteId, setDeleteId] = useState(null);
 	const [isModalOpen, setIsModalOpen] = useState(false);
 
-	// Function to open the modal
+	const { error, isLaoding, isSuccess } = deletingFetchState;
+
 	const openModal = (id) => {
 		setDeleteId(id);
 		setIsModalOpen(true);
@@ -19,14 +20,21 @@ const TableView = ({ data, deleteItem, refetch }) => {
 		setIsModalOpen(false);
 	};
 
+	useEffect(() => {
+		if (!error && isSuccess && !isLaoding) {
+			toast.success("Item deleted successfully");
+			refetch();
+		} else if (error) {
+			toast.error(`Error: ${error?.data?.message}`);
+		}
+	}, [error, isLaoding, isSuccess, refetch]);
+
 	const handleDelete = async () => {
 		try {
 			await deleteItem(deleteId);
-			toast.success("Item deleted successfully");
-
-			refetch();
-		} catch (error) {
-			console.error("Error deleting:", error);
+		} catch (err) {
+			console.error("Error deleting:", err);
+			toast.error("Error deleting item");
 		}
 		setIsModalOpen(false);
 	};
@@ -71,9 +79,10 @@ const TableView = ({ data, deleteItem, refetch }) => {
 };
 
 TableView.propTypes = {
-	data: PropTypes.arrayOf(PropTypes.object).isRequired,
-	deleteItem: PropTypes.func,
+	data: arrayOf(PropTypes.object).isRequired,
+	deleteItem: PropTypes.func.isRequired,
 	refetch: PropTypes.func.isRequired,
+	deletingFetchState: PropTypes.object.isRequired,
 };
 
 export default TableView;

@@ -13,7 +13,7 @@ import { Button } from "@material-tailwind/react";
 import { FaPlus } from "react-icons/fa";
 
 const Allowances = () => {
-	const [deleteAllowance] = useDeleteAllowanceMutation();
+	const [deleteAllowance, deletingFetchState] = useDeleteAllowanceMutation();
 	const {
 		data: allowances,
 		isLoading: isAllowancesLoading,
@@ -74,7 +74,7 @@ const Allowances = () => {
 
 	return (
 		<>
-			<div className="flex justify-between items-center mb-4 mx-8">
+			<div className="flex justify-between items-center mb-4 mx-8 border-b-2 py-3">
 				<h1 className="text-4xl text-green-600 font-bold ">Allowances</h1>
 				<Button
 					variant="gradient"
@@ -88,12 +88,12 @@ const Allowances = () => {
 			</div>
 
 			<div>
-				<div className="border mx-8 border-gray-200"></div>
 				{allowances && allowances?.doc?.length > 0 ? (
 					<TableView
 						data={allowances?.doc || []}
 						refetch={refetchAllowances}
 						deleteItem={deleteAllowance}
+						deletingFetchState={deletingFetchState}
 					/>
 				) : (
 					<div className="p-8">

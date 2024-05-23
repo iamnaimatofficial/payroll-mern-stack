@@ -15,8 +15,9 @@ import { admin, protect } from "../middlewares/authMddleware.js";
 const router = express.Router();
 
 router.post("/login", userAuth);
+router.post("/register", registerUser);
 
-router.route("/").post(registerUser).get(protect, admin, getUsers);
+router.route("/").get(protect, admin, getUsers);
 
 router
 	.route("/profile")

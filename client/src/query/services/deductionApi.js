@@ -18,13 +18,13 @@ export const deductionsApi = apiSlice.injectEndpoints({
 		}),
 		getDeductionDetails: builder.query({
 			query: (id) => ({
-				url: `${DEDUCTIONS_URL}/:${id}`,
+				url: `${DEDUCTIONS_URL}/${id}`,
 			}),
 			keepUnusedDataFor: 5,
 		}),
 		updateDeduction: builder.mutation({
 			query: (deduction) => ({
-				url: `${DEDUCTIONS_URL}/:${deduction._id}`,
+				url: `${DEDUCTIONS_URL}/${deduction._id}`,
 				method: "PUT",
 				body: deduction,
 			}),
@@ -32,7 +32,7 @@ export const deductionsApi = apiSlice.injectEndpoints({
 		}),
 		deleteDeduction: builder.mutation({
 			query: (id) => ({
-				url: `${DEDUCTIONS_URL}/:${id}`,
+				url: `${DEDUCTIONS_URL}/${id}`,
 				method: "DELETE",
 			}),
 			keepUnusedDataFor: 5,

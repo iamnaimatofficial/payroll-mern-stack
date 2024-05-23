@@ -2,7 +2,7 @@ import { PropTypes } from "prop-types";
 
 const InputField = ({ type, label, id, name, value, onChange, required }) => {
 	return (
-		<div className="mb-4">
+		<div className="mb-4 w-full">
 			<label htmlFor={id} className="block text-sm font-medium text-gray-700">
 				{label}
 				{required && <span className="text-red-500 p-1">*</span>}

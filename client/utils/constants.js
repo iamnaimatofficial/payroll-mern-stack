@@ -5,3 +5,4 @@ export const DESIGNATIONS_URL = "/api/designations";
 export const SECTIONS_URL = "/api/sections";
 export const SCALES_URL = "/api/scales";
 export const USERS_URL = "/api/users";
+export const EMPLOYEES_URL = "/api/employees";

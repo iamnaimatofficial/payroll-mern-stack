@@ -18,13 +18,13 @@ export const allowancesApi = apiSlice.injectEndpoints({
 		}),
 		getAllowanceDetails: builder.query({
 			query: (id) => ({
-				url: `${ALLOWANCES_URL}/:${id}`,
+				url: `${ALLOWANCES_URL}/${id}`,
 			}),
 			keepUnusedDataFor: 5,
 		}),
 		updateAllowance: builder.mutation({
 			query: (allowance) => ({
-				url: `${ALLOWANCES_URL}/:${allowance._id}`,
+				url: `${ALLOWANCES_URL}/${allowance._id}`,
 				method: "PUT",
 				body: allowance,
 			}),

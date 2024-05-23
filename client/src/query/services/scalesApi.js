@@ -18,13 +18,13 @@ export const scalesApi = apiSlice.injectEndpoints({
 		}),
 		getScaleDetails: builder.query({
 			query: (id) => ({
-				url: `${SCALES_URL}/:${id}`,
+				url: `${SCALES_URL}/${id}`,
 			}),
 			keepUnusedDataFor: 5,
 		}),
 		updateScale: builder.mutation({
 			query: (scale) => ({
-				url: `${SCALES_URL}/:${scale._id}`,
+				url: `${SCALES_URL}/${scale._id}`,
 				method: "PUT",
 				body: scale,
 			}),
@@ -32,7 +32,7 @@ export const scalesApi = apiSlice.injectEndpoints({
 		}),
 		deleteScale: builder.mutation({
 			query: (id) => ({
-				url: `${SCALES_URL}/:${id}`,
+				url: `${SCALES_URL}/${id}`,
 				method: "DELETE",
 			}),
 			keepUnusedDataFor: 5,

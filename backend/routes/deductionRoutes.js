@@ -14,7 +14,8 @@ router.route("/").post(createDeduction).get(getDeductions);
 
 router
 	.route("/:id")
-	.delete(protect, admin, deleteDeduction)
-	.get(protect, getDeductionById).put(updateDeduction)
+	.delete(deleteDeduction)
+	.get(protect, getDeductionById)
+	.put(updateDeduction);
 
 export default router;

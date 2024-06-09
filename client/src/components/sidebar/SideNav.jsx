@@ -1,5 +1,4 @@
-// src/components/Sidebar.jsx
-import React, { useState } from "react";
+import { useState } from "react";
 import {
 	FaHome,
 	FaChartBar,

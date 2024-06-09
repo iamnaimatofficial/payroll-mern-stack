@@ -5,17 +5,18 @@ import {
 	getUserById,
 	getUserProfile,
 	getUsers,
-	registerUser,
 	updateUser,
 	updateUserProfile,
-	userAuth,
 } from "../controllers/userController.js";
+
 import { admin, protect } from "../middlewares/authMddleware.js";
+import { login, logout, signup } from "../controllers/authController.js";
 
 const router = express.Router();
 
-router.post("/login", userAuth);
-router.post("/register", registerUser);
+router.post("/login", login);
+router.post("/register", signup);
+router.post("/logout", protect, logout);
 
 router.route("/").get(protect, admin, getUsers);
 

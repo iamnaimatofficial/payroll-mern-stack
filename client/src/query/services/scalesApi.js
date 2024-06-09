@@ -1,4 +1,4 @@
-import { SCALES_URL } from "../../../utils/constants";
+import { SCALES_URL } from "../../utils/constants";
 import { apiSlice } from "../slices/apiSlice";
 
 export const scalesApi = apiSlice.injectEndpoints({

@@ -53,10 +53,20 @@ const CreationForm = ({ item, isOpen, onClose, update, task }) => {
 				</form>
 			</DialogBody>
 			<DialogFooter>
-				<Button variant="text" color="green" onClick={onClose} className="mr-2">
+				<Button
+					variant="text"
+					color="green"
+					onClick={onClose}
+					className="mr-2 tracking-wider text-base"
+				>
 					<span>Cancel</span>
 				</Button>
-				<Button onClick={handleSubmit} variant="gradient" color="green">
+				<Button
+					onClick={handleSubmit}
+					variant="gradient"
+					color="green"
+					className="tracking-wider text-base"
+				>
 					<span>Update</span>
 				</Button>
 			</DialogFooter>

@@ -1,6 +1,7 @@
 import asyncHandler from "express-async-handler";
 import EmployeeAllowance from "../models/employeeAllowanceModel.js";
 import { getAll, getOneByEmployee } from "./handleFactory.js";
+import catchAsync from "../utils/catchAsync.js";
 
 // @desc    Fetch all employee allowances
 // @route   GET /api/employee-allowances
@@ -19,58 +20,41 @@ const getEmployeeAllowanceById = getOneByEmployee(EmployeeAllowance, {
 // @desc    Create a new employee allowance
 // @route   POST /api/employee-allowances
 // @access  Private/Admin
-const createEmployeeAllowance = asyncHandler(async (req, res) => {
-	const { employeeId, allowanceValues } = req.body;
+const createEmployeeAllowance = catchAsync(async (req, res) => {
+	const { employeeId, allowances } = req.body;
 
-	try {
-		let employeeAllowance = await EmployeeAllowance.findOne({ employeeId });
+	let employeeAllowance = await EmployeeAllowance.findOne({ employeeId });
 
-		if (employeeAllowance) {
-			// Update existing allowances or add new allowances
-			allowanceValues.forEach(({ allowance, amount }) => {
-				const existingAllowance = employeeAllowance.allowances.find((a) =>
-					a.allowance.equals(allowance)
-				);
+	if (employeeAllowance) {
+		// Update existing allowances or add new allowances
+		allowances.forEach(({ allowance, amount }) => {
+			const existingAllowance = employeeAllowance.allowances.find((a) =>
+				a.allowance.equals(allowance)
+			);
 
-				if (existingAllowance) {
-					// If the allowance exists, update the amount
-					existingAllowance.amount = amount;
-				} else {
-					// If the allowance does not exist, add a new allowance to the array
-					employeeAllowance.allowances.push({ allowance, amount });
-				}
-			});
+			if (existingAllowance) {
+				// If the allowance exists, update the amount
+				existingAllowance.amount = amount;
+			} else {
+				// If the allowance does not exist, add a new allowance to the array
+				employeeAllowance.allowances.push({ allowance, amount });
+			}
+		});
 
-			// Update total allowances
-			// employeeAllowance.totalAllowances = employeeAllowance.allowances.reduce(
-			// 	(total, a) => total + a.amount,
-			// 	0
-			// );
+		// Save the updated employee allowance
+		const updatedEmployeeAllowance = await employeeAllowance.save();
 
-			// Save the updated employee allowance
-			const updatedEmployeeAllowance = await employeeAllowance.save();
+		res.status(201).json(updatedEmployeeAllowance);
+	} else {
+		// Create a new employee allowance if it doesn't exist
+		employeeAllowance = new EmployeeAllowance({
+			employeeId,
+			allowances,
+		});
 
-			res.status(201).json(updatedEmployeeAllowance);
-		} else {
-			// Create a new employee allowance if it doesn't exist
-			employeeAllowance = new EmployeeAllowance({
-				employeeId,
-				allowances: allowanceValues,
-			});
-
-			// Update total allowances for the new employee allowance
-			// employeeAllowance.totalAllowances = employeeAllowance.allowances.reduce(
-			// 	(total, a) => total + a.amount,
-			// 	0
-			// );
-
-			// Save the new employee allowance
-			const newEmployeeAllowance = await employeeAllowance.save();
-			res.status(201).json(newEmployeeAllowance);
-		}
-	} catch (error) {
-		console.error(error);
-		res.status(500).json({ message: "Server error" });
+		// Save the new employee allowance
+		const newEmployeeAllowance = await employeeAllowance.save();
+		res.status(201).json(newEmployeeAllowance);
 	}
 });
 

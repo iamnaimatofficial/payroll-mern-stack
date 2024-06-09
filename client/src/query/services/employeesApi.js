@@ -1,4 +1,4 @@
-import { EMPLOYEES_URL } from "../../../utils/constants";
+import { EMPLOYEES_URL } from "../../utils/constants";
 import { apiSlice } from "../slices/apiSlice";
 
 export const EmployeesApi = apiSlice.injectEndpoints({

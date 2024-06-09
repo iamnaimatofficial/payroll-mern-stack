@@ -2,8 +2,9 @@ import InputField from "./InputField";
 import {
 	EmployeeTypeOptions,
 	GenderOptions,
-} from "../../../../utils/selectOptions";
+} from "../../../utils/selectOptions";
 import { PropTypes, arrayOf } from "prop-types";
+import { Button } from "@material-tailwind/react";
 
 const EmployeeForm = (props) => {
 	const {
@@ -208,9 +209,7 @@ const EmployeeForm = (props) => {
 						className="input-field"
 						required
 					>
-						<option value="" defaultValue={""}>
-							--Select gender--
-						</option>
+						<option value={formData.gender}>--Select gender--</option>
 						{GenderOptions.map((gender) => (
 							<option key={gender.value} value={gender.value}>
 								{gender.label}
@@ -228,15 +227,26 @@ const EmployeeForm = (props) => {
 					required
 				/>
 				<div className="col-span-1">
-					<InputField
-						label="Status"
-						type="text"
+					<label
+						htmlFor="status"
+						className="block text-sm font-medium text-gray-700"
+					>
+						Satus
+						<span className="text-red-500 p-1">*</span>
+					</label>
+					<select
 						id="status"
 						name="status"
-						value={formData.status}
 						onChange={handleChange}
+						className="input-field"
 						required
-					/>
+					>
+						<option value={formData.status}>--Select status--</option>
+						<option value="Active" defaultChecked>
+							Active
+						</option>
+						<option value="InActive">InActive</option>
+					</select>
 				</div>
 
 				<div className="col-span-1">
@@ -296,6 +306,7 @@ const EmployeeForm = (props) => {
 						name="permanentAddress"
 						id="permanentAddress"
 						className="input-field"
+						value={formData.permanentAddress}
 						rows={2}
 						cols={3}
 						onChange={handleChange}
@@ -303,9 +314,14 @@ const EmployeeForm = (props) => {
 				</div>
 
 				<div className="col-span-3">
-					<button type="submit" className="btn primary-btn w-full">
+					<Button
+						type="submit"
+						variant="gradient"
+						color="green"
+						className="w-full tracking-wider text-base"
+					>
 						{isCreating ? <span>Loading...</span> : <span>Submit</span>}
-					</button>
+					</Button>
 				</div>
 			</div>
 		</form>

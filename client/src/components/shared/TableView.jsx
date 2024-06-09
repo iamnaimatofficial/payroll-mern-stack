@@ -3,12 +3,25 @@ import { FaEdit, FaTrashAlt } from "react-icons/fa";
 import DeleteConfirmationModal from "../DeleteConfirmationModal";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
+import Paginate from "../Paginate";
+
+const ITEMS_PER_PAGE = 10;
 
 const TableView = ({ data, deleteItem, refetch, deletingFetchState }) => {
 	const [deleteId, setDeleteId] = useState(null);
 	const [isModalOpen, setIsModalOpen] = useState(false);
 
 	const { error, isLaoding, isSuccess } = deletingFetchState;
+
+	const [currentPage, setCurrentPage] = useState(0);
+
+	const handlePageClick = (data) => {
+		setCurrentPage(data.selected);
+	};
+
+	const offset = currentPage * ITEMS_PER_PAGE;
+	const currentPageData = data?.slice(offset, offset + ITEMS_PER_PAGE);
+	const pageCount = Math.ceil(data?.length / ITEMS_PER_PAGE);
 
 	const openModal = (id) => {
 		setDeleteId(id);
@@ -41,7 +54,7 @@ const TableView = ({ data, deleteItem, refetch, deletingFetchState }) => {
 
 	return (
 		<div className="overflow-x-auto m-4 shadow-md rounded-md">
-			<table className="min-w-full table-auto">
+			<table className="min-w-full table-auto mb-4">
 				<thead>
 					<tr className="bg-green-600 text-white">
 						<th className="py-2 px-4 text-left">S.No</th>
@@ -50,7 +63,7 @@ const TableView = ({ data, deleteItem, refetch, deletingFetchState }) => {
 					</tr>
 				</thead>
 				<tbody>
-					{data.map((item, index) => (
+					{currentPageData?.map((item, index) => (
 						<tr
 							key={index}
 							className={index % 2 === 0 ? "bg-white" : "bg-gray-50"}
@@ -69,6 +82,9 @@ const TableView = ({ data, deleteItem, refetch, deletingFetchState }) => {
 					))}
 				</tbody>
 			</table>
+			<div className="mb-4">
+				<Paginate pageCount={pageCount} handlePageClick={handlePageClick} />
+			</div>
 			<DeleteConfirmationModal
 				isOpen={isModalOpen}
 				onClose={closeModal}

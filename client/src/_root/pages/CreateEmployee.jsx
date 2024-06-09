@@ -20,6 +20,7 @@ const CreateEmployee = () => {
 		phoneNumber: "",
 		whatsApp: "",
 		dob: "",
+		cnic: "",
 		gender: "male",
 		entryDate: "",
 		status: "active",
@@ -52,11 +53,10 @@ const CreateEmployee = () => {
 	useEffect(() => {
 		if (isCreateEmployeeSuccess) {
 			toast.success("Employee created successfully");
-			navigate("/employees");
+			navigate(`/employees`);
 		}
 
 		if (isCreateEmployeeError && createEmployeeError) {
-			console.log(createEmployeeError);
 			toast.error(createEmployeeError?.data?.message);
 		}
 	}, [
@@ -75,30 +75,25 @@ const CreateEmployee = () => {
 		}));
 	};
 
-	const handleSubmit = (e) => {
+	const handleSubmit = async (e) => {
 		e.preventDefault();
 		try {
-			createEmployee(formData);
+			await createEmployee(formData);
 		} catch (error) {
 			console.error(error);
 			toast.error(error);
 		}
 	};
 
-	if (
-		isScalesLoading ||
-		isScalesLoading ||
-		isDesignationsLoading ||
-		isSectionLoading
-	) {
+	if (isScalesLoading || isDesignationsLoading || isSectionLoading) {
 		return <Loader />;
 	}
 
 	return (
-		<div className="p-6">
+		<div className="p-8">
 			<Typography
 				variant="h4"
-				className=" text-blue-gray-700 mb-4 py-2 border-b-2"
+				className="text-blue-gray-700 mb-4 py-2 border-b-2"
 			>
 				Employee Form
 			</Typography>

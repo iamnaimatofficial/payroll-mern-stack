@@ -10,12 +10,15 @@ import { admin, protect } from "../middlewares/authMddleware.js";
 
 const router = express.Router();
 
-router.route("/").post(createDeduction).get(getDeductions);
+router
+	.route("/")
+	.post(protect, admin, createDeduction)
+	.get(protect, getDeductions);
 
 router
 	.route("/:id")
-	.delete(deleteDeduction)
+	.delete(protect, admin, deleteDeduction)
 	.get(protect, getDeductionById)
-	.put(updateDeduction);
+	.put(protect, admin, updateDeduction);
 
 export default router;

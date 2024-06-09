@@ -5,7 +5,6 @@ import asyncHandler from "express-async-handler";
 export const protect = asyncHandler(async (req, res, next) => {
 	let token;
 
-	console.log(req.headers.authorization.split(" ")[1]);
 	if (
 		req.headers.authorization &&
 		req.headers.authorization.startsWith("Bearer")
@@ -16,11 +15,9 @@ export const protect = asyncHandler(async (req, res, next) => {
 			// 2nd index: token value
 			token = req.headers.authorization.split(" ")[1];
 			// verify the payload from given token and put into decoded variable
-			const decoded = jwt.verify(token, process.env.JWT_SECRET_KEY);
+			const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-			console.log(process.env.JWT_SECRET_KEY);
-
-			req.user = await User.findById(decoded.id);
+			req.user = await User.findById(decoded.userId);
 		} catch (error) {
 			res.status(404);
 			throw new Error("Not Authorized, token failed!");

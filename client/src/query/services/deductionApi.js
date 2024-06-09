@@ -1,4 +1,4 @@
-import { DEDUCTIONS_URL } from "../../../utils/constants";
+import { DEDUCTIONS_URL } from "../../utils/constants";
 import { apiSlice } from "../slices/apiSlice";
 
 export const deductionsApi = apiSlice.injectEndpoints({

@@ -2,8 +2,9 @@ import express from "express";
 import cors from "cors";
 import * as dotenv from "dotenv";
 import connectDB from "./config/db.js";
-import path from "path";
 import morgan from "morgan";
+
+dotenv.config();
 
 import globalErrorHandler from "./controllers/errorController.js";
 import AppError from "./utils/appError.js";
@@ -20,8 +21,6 @@ import userRoutes from "./routes/userRoutes.js";
 // import payrollRoutes from "./routes/payrollRoutes.js";
 import employeePayrollRoutes from "./routes/employeePayrollRoutes.js";
 import employeeBankRoutes from "./routes/employeeBankRoutes.js";
-
-dotenv.config({ path: ".env" });
 
 const PORT = process.env.PORT || 5000;
 

@@ -1,114 +1,160 @@
-import { Card, Input, Button, Typography } from "@material-tailwind/react";
-import { useEffect, useState } from "react";
-import { FaInfoCircle } from "react-icons/fa";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { useDispatch, useSelector } from "react-redux";
-
-import { useRegisterMutation } from "../../query/services/usersApi";
+import { useDispatch } from "react-redux";
 import { setCredentials } from "../../query/slices/authSlice";
 import toast from "react-hot-toast";
-import Loader from "../../components/shared/Loader";
+import { useForm } from "react-hook-form";
+import * as yup from "yup";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { useRegisterMutation } from "../../query/services/usersApi";
+import { FaInfo } from "react-icons/fa";
 
 const SignUpForm = () => {
-	const [name, setName] = useState("");
-	const [email, setEmail] = useState("");
-	const [password, setPassword] = useState("");
-
-	const dispatch = useDispatch();
 	const navigate = useNavigate();
-
+	const dispatch = useDispatch();
 	const [register, { isLoading }] = useRegisterMutation();
-
-	const { userInfo } = useSelector((state) => state.auth);
 
 	const { search } = useLocation();
 	const sp = new URLSearchParams(search);
 	const redirect = sp.get("redirect") || "/";
 
-	useEffect(() => {
-		if (userInfo) {
-			navigate(redirect);
-		}
-	}, [navigate, redirect, userInfo]);
+	const schema = yup.object().shape({
+		name: yup.string().required("Name is required"),
+		email: yup
+			.string()
+			.email("Invalid email format")
+			.required("Email is required"),
+		password: yup
+			.string()
+			.min(6, "Password must be at least 6 characters")
+			.required("Password is required"),
+	});
 
-	const submitHandler = async (e) => {
-		e.preventDefault();
+	const {
+		register: reg,
+		handleSubmit,
+		formState: { errors },
+	} = useForm({
+		resolver: yupResolver(schema),
+	});
 
+	const handleLogin = async (data) => {
 		try {
-			const res = await register({ name, email, password }).unwrap();
+			const res = await register(data).unwrap();
 			dispatch(setCredentials({ ...res }));
+			toast.success("Signup successfully...");
 			navigate(redirect);
 		} catch (err) {
-			toast.error(err?.data?.message || err.error, {
-				position: toast.POSITION.TOP_CENTER,
-			});
+			console.error("Error: ", err);
+			toast.error(err?.data?.message || "Signup failed");
 		}
 	};
-	return (
-		<div className="w-fit mx-auto mt-2 p-8 bg-white shadow-lg rounded-xl">
-			<Card color="transparent" shadow={false}>
-				<Typography variant="h4" color="blue-gray">
-					Sign Up
-				</Typography>
-				<Typography color="gray" className="mt-1 font-normal">
-					Connect with Nova Store
-				</Typography>
-				<form
-					onSubmit={submitHandler}
-					className="mt-8 mb-2 w-80 max-w-screen-lg sm:w-96"
-				>
-					<div className="mb-4 flex flex-col gap-6">
-						<Input
-							size="lg"
-							label="Name"
-							name="name"
-							value={name}
-							onChange={(e) => setName(e.target.value)}
-						/>
-						<Input
-							size="lg"
-							label="Email"
-							name="email"
-							value={email}
-							onChange={(e) => setEmail(e.target.value)}
-						/>
-						<div>
-							<Input
-								type="password"
-								size="lg"
-								label="Password"
-								name="password"
-								value={password}
-								onChange={(e) => setPassword(e.target.value)}
-							/>
-							<div className="flex items-center gap-2 mt-1">
-								<FaInfoCircle className="text-blue-600" />
-								<span className="text-xs">
-									Password must be at least 6 characters.
-								</span>
-							</div>
-						</div>
-					</div>
 
-					<Button
-						type="submit"
-						className="mt-6 bg-yellow-700 w-full text-black text-lg"
-					>
-						Register
-					</Button>
-					{isLoading && <Loader />}
-				</form>
-				<Typography color="gray" className="mt-4 text-center font-normal">
-					Already have an account?{" "}
-					<Link
-						to="/auth/sign-in"
-						className="font-medium text-gray-900 hover:underline"
-					>
-						Login
-					</Link>
-				</Typography>
-			</Card>
-		</div>
+	return (
+		<>
+			<div className="bg-white rounded-lg shadow-lg w-full">
+				<div className="py-6 px-8">
+					<div className="mb-6 text-2xl font-bold">
+						<h2>Create your new account</h2>
+					</div>
+					<form onSubmit={handleSubmit(handleLogin)}>
+						<div className="mb-4">
+							<label
+								htmlFor="name"
+								className="block text-gray-700 text-sm font-bold mb-2"
+							>
+								Name
+							</label>
+							<input
+								type="name"
+								id="name"
+								{...reg("name")}
+								className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-1 focus:ring-green-500 ${
+									errors.name ? "border-red-500 focus:ring-red-500" : ""
+								}`}
+								placeholder="Enter your name"
+							/>
+							{errors.name && (
+								<p className="text-red-500 text-sm">{errors.name.message}</p>
+							)}
+						</div>
+						<div className="mb-4">
+							<label
+								htmlFor="email"
+								className="block text-gray-700 text-sm font-bold mb-2"
+							>
+								Email
+							</label>
+							<input
+								type="email"
+								id="email"
+								{...reg("email")}
+								className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-1 focus:ring-green-500 ${
+									errors.email ? "border-red-500 focus:ring-red-500" : ""
+								}`}
+								placeholder="Enter your email"
+							/>
+							{errors.email && (
+								<p className="text-red-500 text-sm">{errors.email.message}</p>
+							)}
+						</div>
+						<div className="mb-4">
+							<label
+								htmlFor="password"
+								className="block text-gray-700 text-sm font-bold mb-2"
+							>
+								Password
+							</label>
+							<input
+								type="password"
+								id="password"
+								{...reg("password")}
+								className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-1 focus:ring-green-500 ${
+									errors.password ? "border-red-500 focus:ring-red-500" : ""
+								}`}
+								placeholder="Enter your password"
+							/>
+							{errors.password ? (
+								<p className="text-red-500 text-sm">
+									{errors.password.message}
+								</p>
+							) : (
+								<p className="text-sm text-gray-500 flex items-center p-1">
+									<FaInfo />
+									Password must be at least 6 characters.
+								</p>
+							)}
+						</div>
+						<div className="flex items-center justify-between mb-4">
+							<div>
+								<input type="checkbox" id="rememberMe" className="mr-2" />
+								<label
+									htmlFor="rememberMe"
+									className="text-sm text-gray-600 cursor-pointer"
+								>
+									Remember me
+								</label>
+							</div>
+							<Link to="/forgot-password" className="text-sm text-green-500">
+								Forgot Password?
+							</Link>
+						</div>
+						<button
+							type="submit"
+							className="w-full bg-green-500 text-white py-2 rounded-md hover:bg-green-600 transition duration-200"
+							disabled={isLoading}
+						>
+							{isLoading ? "Loading..." : "Sign Up"}
+						</button>
+					</form>
+					<div className="mt-4 text-center">
+						<span className="text-gray-600">Do you have account? </span>
+						<Link to="/auth/sign-in" className="text-green-500">
+							Sign In
+						</Link>
+					</div>
+				</div>
+			</div>
+		</>
 	);
 };
 

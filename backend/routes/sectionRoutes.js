@@ -10,11 +10,11 @@ import { admin, protect } from "../middlewares/authMddleware.js";
 
 const router = express.Router();
 
-router.route("/").post(createSection).get(getSections);
+router.route("/").post(protect, admin, createSection).get(protect, getSections);
 
 router
 	.route("/:id")
-	.delete(deleteSection)
+	.delete(protect, admin, deleteSection)
 	.get(protect, getSectionById)
 	.put(protect, admin, updateSection);
 

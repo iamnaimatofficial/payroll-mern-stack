@@ -1,4 +1,4 @@
-import { FaEdit, FaPlus, FaTrashAlt } from "react-icons/fa";
+import { FaEdit, FaEye, FaPlus, FaTrashAlt } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import {
 	useDeleteEmployeeMutation,
@@ -8,6 +8,9 @@ import { useEffect, useState } from "react";
 import DeleteConfirmationModal from "../../components/DeleteConfirmationModal";
 import toast from "react-hot-toast";
 import Loader from "../../components/shared/Loader";
+import Paginate from "../../components/Paginate";
+
+const ITEMS_PER_PAGE = 5;
 
 const Employees = () => {
 	const {
@@ -28,6 +31,19 @@ const Employees = () => {
 
 	const [isModalOpen, setIsModalOpen] = useState(false);
 	const [deleteId, setDeleteId] = useState(null);
+
+	const [currentPage, setCurrentPage] = useState(0);
+
+	const handlePageClick = (data) => {
+		setCurrentPage(data.selected);
+	};
+
+	const offset = currentPage * ITEMS_PER_PAGE;
+	const currentPageData = employees?.doc?.slice(
+		offset,
+		offset + ITEMS_PER_PAGE
+	);
+	const pageCount = Math.ceil(employees?.doc?.length / ITEMS_PER_PAGE);
 
 	const openModal = (id) => {
 		setIsModalOpen(true);
@@ -69,7 +85,7 @@ const Employees = () => {
 				<h1 className="text-4xl text-green-600 font-bold ">Employees</h1>
 				<Link
 					to="/create-employee"
-					className="btn primary-btn uppercase flex place-content-center gap-2"
+					className="btn primary-btn flex items-center justify-center gap-2"
 				>
 					<FaPlus className="h-5 w-5" />
 					Add Employee
@@ -81,9 +97,9 @@ const Employees = () => {
 				<>
 					<p>{employeesError?.data?.message}</p>
 				</>
-			) : employees && employees?.doc && employees?.doc?.length ? (
+			) : employees && employees?.doc && currentPageData?.length ? (
 				<div className="overflow-x-auto m-4 shadow-md rounded-md">
-					<table className="min-w-full table-auto">
+					<table className="min-w-full table-auto mb-4 border-b-2">
 						<thead>
 							<tr className="bg-green-600 text-white">
 								<th className="py-2 px-4 text-left">S.No</th>
@@ -97,7 +113,7 @@ const Employees = () => {
 							</tr>
 						</thead>
 						<tbody>
-							{employees?.doc?.map((item, index) => (
+							{currentPageData?.map((item, index) => (
 								<tr
 									key={index}
 									className={index % 2 === 0 ? "bg-white" : "bg-gray-50"}
@@ -111,7 +127,12 @@ const Employees = () => {
 									<td className="py-2 px-4">{item.designation?.name}</td>
 									<td className="py-2 px-4">
 										<div className="flex items-center gap-4">
-											<FaEdit className="text-green-600" />
+											<Link to={`/employees/${item._id}`}>
+												<FaEye />
+											</Link>
+											<Link to={`/employees/${item._id}/edit`}>
+												<FaEdit className="text-green-600" />
+											</Link>
 											<button onClick={() => openModal(item._id)}>
 												<FaTrashAlt className="text-red-600" />
 											</button>
@@ -121,6 +142,9 @@ const Employees = () => {
 							))}
 						</tbody>
 					</table>
+					<div className="mb-4">
+						<Paginate pageCount={pageCount} handlePageClick={handlePageClick} />
+					</div>
 				</div>
 			) : (
 				<div className="p-8 w-full">

@@ -1,4 +1,4 @@
-import { SECTIONS_URL } from "../../../utils/constants";
+import { SECTIONS_URL } from "../../utils/constants";
 import { apiSlice } from "../slices/apiSlice";
 
 export const sectionsApi = apiSlice.injectEndpoints({

@@ -1,4 +1,4 @@
-import { USERS_URL } from "../../../utils/constants";
+import { USERS_URL } from "../../utils/constants";
 import { apiSlice } from "../slices/apiSlice";
 
 export const userApi = apiSlice.injectEndpoints({

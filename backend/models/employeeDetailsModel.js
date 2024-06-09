@@ -21,8 +21,8 @@ const employeeDetailsSchema = new mongoose.Schema(
 		entryDate: { type: Date, required: true },
 		status: {
 			type: String,
-			enum: ["active", "inactive"],
-			default: "active",
+			enum: ["Active", "InActive"],
+			default: "Active",
 		},
 		NTN: { type: String, unique: true },
 		designation: {

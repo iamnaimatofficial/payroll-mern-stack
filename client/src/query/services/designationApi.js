@@ -1,4 +1,4 @@
-import { DESIGNATIONS_URL } from "../../../utils/constants";
+import { DESIGNATIONS_URL } from "../../utils/constants";
 import { apiSlice } from "../slices/apiSlice";
 
 export const designationsApi = apiSlice.injectEndpoints({

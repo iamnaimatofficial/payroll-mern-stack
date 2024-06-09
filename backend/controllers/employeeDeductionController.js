@@ -2,6 +2,7 @@ import asyncHandler from "express-async-handler";
 import EmployeeDeduction from "../models/employeeDeductionModel.js";
 import Deduction from "../models/deductionModel.js";
 import { getAll, getOne, getOneByEmployee } from "./handleFactory.js";
+import catchAsync from "../utils/catchAsync.js";
 
 // @desc    Fetch all employee deduction
 // @route   GET /api/employee-deductions
@@ -26,7 +27,9 @@ export const getEmployeesDeductions = getAll(EmployeeDeduction, {
 // @desc    Fetch single employee deduction by ID
 // @route   GET /api/employee-deductions/:id
 // @access  Public
-export const getEmployeeDeductionById = getOneByEmployee(EmployeeDeduction);
+export const getEmployeeDeductionById = getOneByEmployee(EmployeeDeduction, {
+	path: "deductions.deduction",
+});
 // export const getEmployeeDeductionById = asyncHandler(async (req, res) => {
 // 	const employeeDeduction = await EmployeeDeduction.findOne({
 // 		employeeId: req.params.id,
@@ -86,58 +89,41 @@ export const getEmployeeDeductionById = getOneByEmployee(EmployeeDeduction);
 // 	}
 // });
 
-export const createEmployeeDeduction = asyncHandler(async (req, res) => {
-	const { employeeId, deductionValues } = req.body;
+export const createEmployeeDeduction = catchAsync(async (req, res) => {
+	const { employeeId, deductions } = req.body;
 
-	try {
-		let employeeDeduction = await EmployeeDeduction.findOne({ employeeId });
+	let employeeDeduction = await EmployeeDeduction.findOne({ employeeId });
 
-		if (employeeDeduction) {
-			// Update existing deductions or add new deductions
-			deductionValues.forEach(({ deduction, amount }) => {
-				const existingDeduction = employeeDeduction.deductions.find((a) =>
-					a.deduction.equals(deduction)
-				);
+	if (employeeDeduction) {
+		// Update existing deductions or add new deductions
+		deductions.forEach(({ deduction, amount }) => {
+			const existingDeduction = employeeDeduction.deductions.find((a) =>
+				a.deduction.equals(deduction)
+			);
 
-				if (existingDeduction) {
-					// If the deduction exists, update the amount
-					existingDeduction.amount = amount;
-				} else {
-					// If the deduction does not exist, add a new deduction to the array
-					employeeDeduction.deductions.push({ deduction, amount });
-				}
-			});
+			if (existingDeduction) {
+				// If the deduction exists, update the amount
+				existingDeduction.amount = amount;
+			} else {
+				// If the deduction does not exist, add a new deduction to the array
+				employeeDeduction.deductions.push({ deduction, amount });
+			}
+		});
 
-			// Update total deduction
-			// employeeDeduction.totalDeductions = employeeDeduction.deductions.reduce(
-			// 	(total, a) => total + a.amount,
-			// 	0
-			// );
+		// Save the updated employee deduction
+		const updatedEmployeeDeduction = await employeeDeduction.save();
 
-			// Save the updated employee deduction
-			const updatedEmployeeDeduction = await employeeDeduction.save();
+		res.status(201).json(updatedEmployeeDeduction);
+	} else {
+		// Create a new employee deduction if it doesn't exist
+		employeeDeduction = new EmployeeDeduction({
+			employeeId,
+			deductions,
+		});
 
-			res.status(201).json(updatedEmployeeDeduction);
-		} else {
-			// Create a new employee deduction if it doesn't exist
-			employeeDeduction = new EmployeeDeduction({
-				employeeId,
-				deductions: deductionValues,
-			});
-
-			// Update total deductions for the new employee deduction
-			// employeeDeduction.totalDeductions = employeeDeduction.deductions.reduce(
-			// 	(total, a) => total + a.amount,
-			// 	0
-			// );
-
-			// Save the new employee deduction
-			const newemployeeDeduction = await employeeDeduction.save();
-			res.status(201).json(newemployeeDeduction);
-		}
-	} catch (error) {
-		console.error(error);
-		res.status(500).json({ message: "Server error" });
+		// Save the new employee deduction
+		const newemployeeDeduction = await employeeDeduction.save();
+		res.status(201).json(newemployeeDeduction);
 	}
 });
 

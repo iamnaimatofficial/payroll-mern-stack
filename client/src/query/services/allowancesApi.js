@@ -1,4 +1,4 @@
-import { ALLOWANCES_URL } from "../../../utils/constants";
+import { ALLOWANCES_URL } from "../../utils/constants";
 import { apiSlice } from "../slices/apiSlice";
 
 export const allowancesApi = apiSlice.injectEndpoints({

@@ -10,11 +10,11 @@ import { admin, protect } from "../middlewares/authMddleware.js";
 
 const router = express.Router();
 
-router.route("/").post(createScale).get(getScales);
+router.route("/").post(protect, admin, createScale).get(protect, getScales);
 
 router
 	.route("/:id")
 	.delete(protect, admin, deleteScale)
 	.get(protect, getScaleById)
-	.put(updateScale);
+	.put(protect, admin, updateScale);
 export default router;

@@ -23,11 +23,8 @@ const EmployeePaySlip = () => {
 		error: employeeError,
 	} = useGetEmployeeDetailsQuery(employeeId);
 
-	const {
-		data: bankDetails,
-		isLoading: bankDetailsLoading,
-		error: bankDetialsError,
-	} = useGetEmployeeBankDetailsQuery(employeeId);
+	const { data: bankDetails, isLoading: bankDetailsLoading } =
+		useGetEmployeeBankDetailsQuery(employeeId);
 
 	const { data: employeeAllowances, isLoading: employeeAllowancesLoading } =
 		useGetEmployeeAllowanceDetailsQuery(employeeId, { skip: !employeeId });
@@ -35,7 +32,13 @@ const EmployeePaySlip = () => {
 	const { data: employeeDeductions, isLoading: employeeDeductionsLoading } =
 		useGetEmployeeDeductionDetailsQuery(employeeId, { skip: !employeeId });
 
-	const summary = employeeSummary(employee?.doc);
+	const totalAllowances = employeeAllowances?.doc?.totalAllowances;
+	const totalDeductions = employeeDeductions?.doc?.totalDeductions;
+	const summary = employeeSummary(
+		employee?.doc,
+		totalAllowances,
+		totalDeductions
+	);
 	const currentDate = new Date();
 
 	const { years, months, days } = service(employee?.doc);
@@ -97,24 +100,27 @@ const EmployeePaySlip = () => {
 		);
 	};
 
+	const isData =
+		employee?.doc && employeeAllowances?.doc && employeeDeductions?.doc;
+
 	return (
 		<div className="p-4 mb-4">
 			<div className="flex justify-between items-center mb-4">
 				<Link
 					to={`/employees/${employee?.doc?._id}`}
-					className="btn secondary-btn flex justify-center items-center gap-2"
+					className="btn back-link flex justify-center items-center gap-2"
 				>
 					<FaArrowCircleLeft />
 					Go Back
 				</Link>
 				{employeeError && toast.error(employeeError.data.message)}
-				{employee?.doc ? (
+				{isData ? (
 					<PDFDownloadLink
 						document={
 							<PaySlipPDF
 								employee={employee.doc}
-								// employeeAllowances={employeeAllowances}
-								// employeeDeductions={employeeDeductions}
+								employeeAllowances={employeeAllowances?.doc}
+								employeeDeductions={employeeDeductions?.doc}
 								years={years}
 								months={months}
 								days={days}
@@ -129,10 +135,8 @@ const EmployeePaySlip = () => {
 						)} ${currentDate.getFullYear()} - payslip.pdf`}
 					>
 						{({ loading }) => (
-							<Button
-								className={`text-base btn bg-blue-500 text-white p-8 mr-20`}
-							>
-								{loading ? "Loading document..." : "Download Payslip"}
+							<Button className={`text-base btn bg-blue-500 text-white p-8`}>
+								{loading ? "Loading document..." : "Download Pay slip"}
 							</Button>
 						)}
 					</PDFDownloadLink>

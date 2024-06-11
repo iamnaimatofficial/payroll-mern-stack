@@ -9,10 +9,17 @@ import { FaPlus } from "react-icons/fa";
 import {
 	useCreateSectionMutation,
 	useDeleteSectionMutation,
+	useGetSectionDetailsQuery,
 	useGetSectionsQuery,
+	useUpdateSectionMutation,
 } from "../../query/services/sectionApi";
+import UpdateForm from "../../components/shared/form/UpdateForm.";
 
 const Sections = () => {
+	const [sectionId, setSectionId] = useState("");
+	const [isModalOpen, setIsModalOpen] = useState(false);
+	const [isUpdateModalOpen, setIsUpdateModalOpen] = useState(false);
+
 	const [deleteSection, deletingFetchState] = useDeleteSectionMutation();
 	const {
 		data: sections,
@@ -31,6 +38,38 @@ const Sections = () => {
 			error: createSectionError,
 		},
 	] = useCreateSectionMutation();
+	const {
+		data: section,
+		isLoading: sectionLoading,
+		error: sectionError,
+	} = useGetSectionDetailsQuery(sectionId, {
+		skip: !sectionId,
+	});
+	const [
+		updateSection,
+		{
+			isLoading: isUpdatingSection,
+			isSuccess: isUpdateSectionSuccess,
+			isError: isUpdateSectionError,
+			error: updateSectionError,
+		},
+	] = useUpdateSectionMutation();
+
+	useEffect(() => {
+		if (isUpdateSectionSuccess && !isUpdateSectionError) {
+			toast.success("Section updated successfully");
+			refetchSections();
+		} else if (isUpdateSectionError && updateSectionError?.data?.message) {
+			toast.error(
+				`${updateSectionError.status}: ${updateSectionError.data.message}`
+			);
+		}
+	}, [
+		isUpdateSectionError,
+		isUpdateSectionSuccess,
+		refetchSections,
+		updateSectionError,
+	]);
 
 	useEffect(() => {
 		if (isCreateSectionSuccess && !isCreateSectionError) {
@@ -49,18 +88,25 @@ const Sections = () => {
 		refetchSections,
 	]);
 
-	const [isModalOpen, setIsModalOpen] = useState(false);
-
 	// Function to open the modal
-	const openModal = () => {
-		setIsModalOpen(true);
+	const openModal = () => setIsModalOpen(true);
+
+	const closeModal = () => setIsModalOpen(false);
+
+	const openUpdateModal = () => setIsUpdateModalOpen(true);
+
+	const closeUpdateModal = () => {
+		setIsUpdateModalOpen(false);
+		setSectionId("");
 	};
 
-	const closeModal = () => {
-		setIsModalOpen(false);
+	const editHandler = (id) => {
+		setSectionId(id);
+		openUpdateModal();
+		console.log(id);
 	};
 
-	if (isSectionsLoading || isCreatingSection) {
+	if (isSectionsLoading || isCreatingSection || isUpdatingSection) {
 		return <Loader />;
 	}
 
@@ -68,6 +114,14 @@ const Sections = () => {
 		return (
 			<div className="text-red-400 text-center min-w-full m-auto">
 				Error: {sectionsError.message}
+			</div>
+		);
+	}
+
+	if (sectionError) {
+		return (
+			<div className="text-red-400 text-center min-w-full m-auto">
+				Error: {sectionError.message}
 			</div>
 		);
 	}
@@ -94,6 +148,7 @@ const Sections = () => {
 						refetch={refetchSections}
 						deleteItem={deleteSection}
 						deletingFetchState={deletingFetchState}
+						editHandler={editHandler}
 					/>
 				) : (
 					<div className="p-8">
@@ -110,6 +165,20 @@ const Sections = () => {
 				isOpen={isModalOpen}
 				onClose={closeModal}
 			/>
+			{sectionLoading ? (
+				<Loader />
+			) : (
+				sectionId &&
+				section?.doc && (
+					<UpdateForm
+						update={updateSection}
+						task="Section"
+						isOpen={isUpdateModalOpen}
+						onClose={closeUpdateModal}
+						item={section?.doc}
+					/>
+				)
+			)}
 		</>
 	);
 };

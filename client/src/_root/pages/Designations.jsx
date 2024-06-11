@@ -6,14 +6,28 @@ import Loader from "../../components/shared/Loader";
 import {
 	useCreateDesignationMutation,
 	useDeleteDesignationMutation,
+	useGetDesignationDetailsQuery,
 	useGetDesignationsQuery,
+	useUpdateDesignationMutation,
 } from "../../query/services/designationApi";
 import { Button } from "@material-tailwind/react";
 import { FaPlus } from "react-icons/fa";
+import UpdateForm from "../../components/shared/form/UpdateForm.";
 
 const Designations = () => {
 	const [deleteDesignation, deletingFetchState] =
 		useDeleteDesignationMutation();
+	const [isModalOpen, setIsModalOpen] = useState(false);
+	const [designationId, setDesignationId] = useState("");
+	const [isUpdateModalOpen, setIsUpdateModalOpen] = useState(false);
+
+	const {
+		data: designation,
+		isLoading: designationLoading,
+		error: designationError,
+	} = useGetDesignationDetailsQuery(designationId, {
+		skip: !designationId,
+	});
 
 	const {
 		data: designations,
@@ -32,6 +46,16 @@ const Designations = () => {
 			error: createDesignationError,
 		},
 	] = useCreateDesignationMutation();
+
+	const [
+		updateDesignation,
+		{
+			isLoading: isUpdatingDesignation,
+			isSuccess: isUpdateDesignationSuccess,
+			isError: isUpdateDesignationError,
+			error: updateDesignationError,
+		},
+	] = useUpdateDesignationMutation();
 
 	useEffect(() => {
 		if (isCreateDesignationSuccess && !isCreateDesignationError) {
@@ -53,18 +77,44 @@ const Designations = () => {
 		refetchDesignations,
 	]);
 
-	const [isModalOpen, setIsModalOpen] = useState(false);
+	useEffect(() => {
+		if (isUpdateDesignationSuccess && !isUpdateDesignationError) {
+			toast.success("Designation updated successfully");
+			refetchDesignations();
+		} else if (
+			isUpdateDesignationError &&
+			updateDesignationError?.data?.message
+		) {
+			toast.error(
+				`${updateDesignationError.status}: ${updateDesignationError.data.message}`
+			);
+		}
+	}, [
+		isUpdateDesignationError,
+		isUpdateDesignationSuccess,
+		refetchDesignations,
+		updateDesignationError,
+	]);
 
 	// Function to open the modal
-	const openModal = () => {
-		setIsModalOpen(true);
+	const openModal = () => setIsModalOpen(true);
+
+	const closeModal = () => setIsModalOpen(false);
+
+	const openUpdateModal = () => setIsUpdateModalOpen(true);
+
+	const closeUpdateModal = () => {
+		setIsUpdateModalOpen(false);
+		setDesignationId("");
 	};
 
-	const closeModal = () => {
-		setIsModalOpen(false);
+	const editHandler = (id) => {
+		setDesignationId(id);
+		openUpdateModal();
+		console.log(id);
 	};
 
-	if (isCreatingDesignation || isDesignationsLoading) {
+	if (isCreatingDesignation || isDesignationsLoading || isUpdatingDesignation) {
 		return <Loader />;
 	}
 
@@ -72,6 +122,14 @@ const Designations = () => {
 		return (
 			<div className="text-red-400 text-center min-w-full m-auto">
 				Error: {designationsError.message}
+			</div>
+		);
+	}
+
+	if (designationError) {
+		return (
+			<div className="text-red-400 text-center min-w-full m-auto">
+				Error: {designationError.message}
 			</div>
 		);
 	}
@@ -98,6 +156,7 @@ const Designations = () => {
 						refetch={refetchDesignations}
 						deleteItem={deleteDesignation}
 						deletingFetchState={deletingFetchState}
+						editHandler={editHandler}
 					/>
 				) : (
 					<div className="p-8">
@@ -114,6 +173,20 @@ const Designations = () => {
 				isOpen={isModalOpen}
 				onClose={closeModal}
 			/>
+			{designationLoading ? (
+				<Loader />
+			) : (
+				designationId &&
+				designation?.doc && (
+					<UpdateForm
+						update={updateDesignation}
+						task="Designation"
+						isOpen={isUpdateModalOpen}
+						onClose={closeUpdateModal}
+						item={designation?.doc}
+					/>
+				)
+			)}
 		</>
 	);
 };

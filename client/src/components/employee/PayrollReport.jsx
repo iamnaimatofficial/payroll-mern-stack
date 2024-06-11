@@ -93,100 +93,107 @@ const styles = StyleSheet.create({
 const PayrollReport = ({
 	employees = [],
 	employeeAllowances = [],
-	// employeeDeductions = [],
-}) => (
-	<Document>
-		{employees?.map((employee, empIndex) => {
-			const EmployeeAllowance = employeeAllowances?.find(
-				(employeeAllowance) => employeeAllowance.employeeId === employee._id
-			);
-			// const EmployeeDeduction = employeeDeductions?.find(
-			// 	(employeeDeduction) => employeeDeduction.employeeId === employee._id
-			// );
+	employeeDeductions = [],
+}) => {
+	console.log(employees);
+	console.log(employeeAllowances);
 
-			console.log("allowance: ", EmployeeAllowance);
+	if (employees || employeeAllowances || employeeDeductions) {
+		return null;
+	}
 
-			const grossPay =
-				employee.basicPay + (EmployeeAllowance?.totalAllowances || 0);
-			// (EmployeeDeduction?.totalDeductions || 0);
+	return (
+		<Document>
+			{employees?.map((employee, empIndex) => {
+				const EmployeeAllowance = employeeAllowances?.find(
+					(employeeAllowance) => employeeAllowance.employeeId === employee._id
+				);
+				// const EmployeeDeduction = employeeDeductions?.find(
+				// 	(employeeDeduction) => employeeDeduction.employeeId === employee._id
+				// );
 
-			console.log(grossPay);
+				console.log("allowance: ", EmployeeAllowance);
 
-			return (
-				<Page
-					size="A4"
-					style={styles.page}
-					orientation="landscape"
-					key={empIndex}
-				>
-					<View style={styles.section}>
-						<View style={styles.contianer}>
-							<Text style={styles.header}>{employee.name}</Text>
-							<Text style={styles.header}>{employee.designation}</Text>
-							<Text style={styles.header}>BPS-{employee.bps}</Text>
-						</View>
-						<View style={styles.table}>
-							{/* Table Header */}
-							<View style={styles.tableRow}>
-								<View style={styles.tableColHeader}>
-									<Text style={styles.tableCellHeader}>Allowances</Text>
-								</View>
-								<View style={styles.tableColHeader}>
-									<Text style={styles.tableCellHeader}>Amount</Text>
-								</View>
-								<View style={styles.tableColHeader}>
-									<Text style={styles.tableCellHeader}>Deductions</Text>
-								</View>
-								<View style={styles.tableColHeader}>
-									<Text style={styles.tableCellHeader}>Amount</Text>
-								</View>
+				const grossPay =
+					employee.basicPay + (EmployeeAllowance?.totalAllowances || 0);
+				// (EmployeeDeduction?.totalDeductions || 0);
+
+				return (
+					<Page
+						size="A4"
+						style={styles.page}
+						orientation="landscape"
+						key={empIndex}
+					>
+						<View style={styles.section}>
+							<View style={styles.contianer}>
+								<Text style={styles.header}>{employee.name}</Text>
+								<Text style={styles.header}>{employee.designation}</Text>
+								<Text style={styles.header}>BPS-{employee.bps}</Text>
 							</View>
-						</View>
-
-						<View style={styles.table}>
-							{/* Totals */}
-							<View style={styles.tableRow}>
-								<View style={styles.tableColHeader}>
-									<Text style={styles.tableCellHeader}>Basic Pay</Text>
-								</View>
-								<View style={styles.tableColHeader}>
-									<Text style={styles.tableCellHeader}>Total Allowances</Text>
-								</View>
-								<View style={styles.tableColHeader}>
-									<Text style={styles.tableCellHeader}>Total Deductions</Text>
-								</View>
-								<View style={styles.tableColHeader}>
-									<Text style={styles.tableCellHeader}>Gross Pay</Text>
+							<View style={styles.table}>
+								{/* Table Header */}
+								<View style={styles.tableRow}>
+									<View style={styles.tableColHeader}>
+										<Text style={styles.tableCellHeader}>Allowances</Text>
+									</View>
+									<View style={styles.tableColHeader}>
+										<Text style={styles.tableCellHeader}>Amount</Text>
+									</View>
+									<View style={styles.tableColHeader}>
+										<Text style={styles.tableCellHeader}>Deductions</Text>
+									</View>
+									<View style={styles.tableColHeader}>
+										<Text style={styles.tableCellHeader}>Amount</Text>
+									</View>
 								</View>
 							</View>
 
-							{/* Pay Row */}
-							<View style={styles.tableRow}>
-								<View style={styles.tableCol}>
-									<Text style={styles.tableCell}>{employee.basicPay}</Text>
+							<View style={styles.table}>
+								{/* Totals */}
+								<View style={styles.tableRow}>
+									<View style={styles.tableColHeader}>
+										<Text style={styles.tableCellHeader}>Basic Pay</Text>
+									</View>
+									<View style={styles.tableColHeader}>
+										<Text style={styles.tableCellHeader}>Total Allowances</Text>
+									</View>
+									<View style={styles.tableColHeader}>
+										<Text style={styles.tableCellHeader}>Total Deductions</Text>
+									</View>
+									<View style={styles.tableColHeader}>
+										<Text style={styles.tableCellHeader}>Gross Pay</Text>
+									</View>
 								</View>
-								<View style={styles.tableCol}>
-									<Text style={styles.tableCell}>
-										{EmployeeAllowance?.totalAllowances || 0}
-									</Text>
-								</View>
-								<View style={styles.tableCol}>
-									<Text style={styles.tableCell}>
-										{/* {EmployeeDeduction?.totalDeductions || 0} */}
-									</Text>
-								</View>
-								<View style={styles.tableCol}>
-									<Text style={styles.tableCell}>{grossPay}</Text>
+
+								{/* Pay Row */}
+								<View style={styles.tableRow}>
+									<View style={styles.tableCol}>
+										<Text style={styles.tableCell}>{employee.basicPay}</Text>
+									</View>
+									<View style={styles.tableCol}>
+										<Text style={styles.tableCell}>
+											{EmployeeAllowance?.totalAllowances || 0}
+										</Text>
+									</View>
+									<View style={styles.tableCol}>
+										<Text style={styles.tableCell}>
+											{/* {EmployeeDeduction?.totalDeductions || 0} */}0
+										</Text>
+									</View>
+									<View style={styles.tableCol}>
+										<Text style={styles.tableCell}>{grossPay}</Text>
+									</View>
 								</View>
 							</View>
 						</View>
-					</View>
-					<Footer pageNumber={++empIndex} />
-				</Page>
-			);
-		})}
-	</Document>
-);
+						<Footer pageNumber={++empIndex} />
+					</Page>
+				);
+			})}
+		</Document>
+	);
+};
 
 // Footer component to display page numbers
 const Footer = ({ pageNumber }) => (

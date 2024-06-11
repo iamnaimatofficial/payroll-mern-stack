@@ -4,7 +4,7 @@ import {
 	GenderOptions,
 } from "../../../utils/selectOptions";
 import { PropTypes, arrayOf } from "prop-types";
-import { Button } from "@material-tailwind/react";
+import { FaChevronDown } from "react-icons/fa";
 
 const EmployeeForm = (props) => {
 	const {
@@ -16,6 +16,8 @@ const EmployeeForm = (props) => {
 		scales,
 		isCreating,
 	} = props;
+
+	console.log(formData);
 
 	return (
 		<form onSubmit={handleSubmit}>
@@ -58,7 +60,7 @@ const EmployeeForm = (props) => {
 						className="input-field"
 						required
 					>
-						<option value="" defaultValue={""}>
+						<option value="" defaultValue={formData.designation}>
 							--Select designation--
 						</option>
 						{designations &&
@@ -69,6 +71,7 @@ const EmployeeForm = (props) => {
 							))}
 					</select>
 				</div>
+
 				<div className="col-span-1">
 					<InputField
 						label="Email"
@@ -138,28 +141,33 @@ const EmployeeForm = (props) => {
 						htmlFor="section"
 						className="block text-sm font-medium text-gray-700"
 					>
-						Section
-						<span className="text-red-500 p-1">*</span>
+						Section<span className="text-red-500 p-1">*</span>
 					</label>
-					<select
-						id="section"
-						name="section"
-						onChange={handleChange}
-						className="input-field"
-						required
-					>
-						<option value="" defaultValue={""}>
-							--Select section--
-						</option>
-						{sections &&
-							sections.map((section) => (
-								<option key={section._id} value={section._id}>
-									{section.name}
-								</option>
-							))}
-					</select>
+					<div className="relative ">
+						<select
+							id="section"
+							name="section"
+							onChange={handleChange}
+							className="input-field "
+							required
+						>
+							<option value="" defaultValue={""}>
+								--Select section--
+							</option>
+							{sections &&
+								sections.map((section) => (
+									<option
+										key={section._id}
+										value={section._id}
+										className="cursor-pointer"
+									>
+										{section.name}
+									</option>
+								))}
+						</select>
+						<FaChevronDown className="absolute top-1/2 right-3 transform -translate-y-1/2 text-gray-600 pointer-events-none" />
+					</div>
 				</div>
-
 				<div className="col-span-1">
 					<InputField
 						label="Basic Pay"
@@ -217,15 +225,18 @@ const EmployeeForm = (props) => {
 						))}
 					</select>
 				</div>
-				<InputField
-					label="Entry Date"
-					type="date"
-					id="entryDate"
-					name="entryDate"
-					value={formData.entryDate}
-					onChange={handleChange}
-					required
-				/>
+				<div className="col-span-1">
+					<InputField
+						label="Entry Date"
+						type="date"
+						id="entryDate"
+						name="entryDate"
+						value={formData.entryDate}
+						onChange={handleChange}
+						required
+					/>
+				</div>
+
 				<div className="col-span-1">
 					<label
 						htmlFor="status"
@@ -314,14 +325,9 @@ const EmployeeForm = (props) => {
 				</div>
 
 				<div className="col-span-3">
-					<Button
-						type="submit"
-						variant="gradient"
-						color="green"
-						className="w-full tracking-wider text-base"
-					>
-						{isCreating ? <span>Loading...</span> : <span>Submit</span>}
-					</Button>
+					<button type="submit" className="btn primary-btn w-full">
+						{isCreating ? <span>Loading...</span> : <span>Save</span>}
+					</button>
 				</div>
 			</div>
 		</form>

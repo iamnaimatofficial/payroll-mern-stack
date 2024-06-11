@@ -32,11 +32,16 @@ export const sidebarItems = [
 	},
 ];
 
-export const employeeSummary = (employee) => {
+export const employeeSummary = (
+	employee,
+	_totalAllownaces,
+	_totalDeductions
+) => {
 	let summary;
 	const basicPay = employee?.basicPay || 0;
-	const totalAllowances = 234234;
-	const totalDeductions = 2342;
+	const totalAllowances = _totalAllownaces;
+	const totalDeductions = _totalDeductions;
+
 	summary = {
 		basicPay: basicPay?.toLocaleString() || 0,
 		totalAllowances: totalAllowances?.toLocaleString() || 0,
@@ -64,6 +69,5 @@ export const service = (employee) => {
 		days = Math.floor((totalDays - years * 365) % 30);
 	}
 
-	console.log({ years, months, days });
 	return { years, months, days };
 };

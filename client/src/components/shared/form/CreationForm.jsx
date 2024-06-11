@@ -1,12 +1,7 @@
 import { useState } from "react";
 import { PropTypes } from "prop-types";
 import toast from "react-hot-toast";
-import {
-	Button,
-	Dialog,
-	DialogBody,
-	DialogHeader,
-} from "@material-tailwind/react";
+import { Dialog, DialogBody, DialogHeader } from "@material-tailwind/react";
 
 const CreationForm = ({ isOpen, onClose, create, task }) => {
 	const [name, setName] = useState("");
@@ -53,17 +48,12 @@ const CreationForm = ({ isOpen, onClose, create, task }) => {
 						/>
 					</div>
 					<div className=" self-end">
-						<Button
-							variant="text"
-							color="green"
-							onClick={onClose}
-							className="mr-2"
-						>
+						<button onClick={onClose} className="mr-2 btn secondary-btn">
 							<span>Cancel</span>
-						</Button>
-						<Button type="submit" variant="gradient" color="green">
-							<span>Add</span>
-						</Button>
+						</button>
+						<button type="submit" className="btn primary-btn">
+							<span>Add {task}</span>
+						</button>
 					</div>
 				</form>
 			</DialogBody>

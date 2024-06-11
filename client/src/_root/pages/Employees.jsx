@@ -10,7 +10,7 @@ import toast from "react-hot-toast";
 import Loader from "../../components/shared/Loader";
 import Paginate from "../../components/Paginate";
 
-const ITEMS_PER_PAGE = 5;
+const ITEMS_PER_PAGE = 10;
 
 const Employees = () => {
 	const {

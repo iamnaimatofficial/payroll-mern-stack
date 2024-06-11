@@ -10,11 +10,22 @@ import CreationForm from "../../components/shared/form/CreationForm";
 import {
 	useCreateDeductionMutation,
 	useDeleteDeductionMutation,
+	useGetDeductionDetailsQuery,
 	useGetDeductionsQuery,
+	useUpdateDeductionMutation,
 } from "../../query/services/deductionApi";
+import UpdateForm from "../../components/shared/form/UpdateForm.";
 
 const Deductions = () => {
 	const [deleteDeduction, deletingFetchState] = useDeleteDeductionMutation();
+	const [isUpdateModalOpen, setIsUpdateModalOpen] = useState(false);
+	const [deductionId, setDeductionId] = useState("");
+
+	const {
+		data: deduction,
+		error: deductionError,
+		loading: deductionLoading,
+	} = useGetDeductionDetailsQuery(deductionId, { skip: !deductionId });
 
 	const {
 		data: deductions,
@@ -33,10 +44,19 @@ const Deductions = () => {
 			error: createDeductionError,
 		},
 	] = useCreateDeductionMutation();
+	const [
+		updateDeduction,
+		{
+			isLoading: isUpdatingDeduction,
+			isSuccess: isUpdateDeductionSuccess,
+			isError: isUpdateDeductionError,
+			error: updateDeductionError,
+		},
+	] = useUpdateDeductionMutation();
 
 	useEffect(() => {
 		if (isCreateDeductionSuccess) {
-			toast.success("deduction created successfully.");
+			toast.success("New deduction added successfully.");
 			// Refetch deductions data after successful creation
 			refetchDeductions();
 		} else if (isCreateDeductionError && createDeductionError?.data?.message) {
@@ -50,19 +70,44 @@ const Deductions = () => {
 		isCreateDeductionSuccess,
 		refetchDeductions,
 	]);
+	useEffect(() => {
+		if (isUpdateDeductionSuccess) {
+			toast.success("Deduction updated successfully.");
+			// Refetch deductions data after successful creation
+			refetchDeductions();
+		} else if (isUpdateDeductionError && updateDeductionError?.data?.message) {
+			toast.error(
+				`${updateDeductionError.status}: ${updateDeductionError.data.message}`
+			);
+		}
+	}, [
+		isUpdateDeductionError,
+		isUpdateDeductionSuccess,
+		refetchDeductions,
+		updateDeductionError,
+	]);
 
 	const [isModalOpen, setIsModalOpen] = useState(false);
 
 	// Function to open the modal
-	const openModal = () => {
-		setIsModalOpen(true);
+	const openModal = () => setIsModalOpen(true);
+
+	const closeModal = () => setIsModalOpen(false);
+
+	const openUpdateModal = () => setIsUpdateModalOpen(true);
+
+	const closeUpdateModal = () => {
+		setIsUpdateModalOpen(false);
+		setDeductionId("");
 	};
 
-	const closeModal = () => {
-		setIsModalOpen(false);
+	const editHandler = (id) => {
+		setDeductionId(id);
+		openUpdateModal();
+		console.log(id);
 	};
 
-	if (isCreatingDeduction || isDeductionsLoading) {
+	if (isCreatingDeduction || isDeductionsLoading || isUpdatingDeduction) {
 		return <Loader />;
 	}
 
@@ -70,6 +115,14 @@ const Deductions = () => {
 		return (
 			<div className="text-red-400 text-center min-w-full m-auto">
 				Error: {deductionsError.message}
+			</div>
+		);
+	}
+
+	if (deductionError) {
+		return (
+			<div className="text-red-400 text-center min-w-full m-auto">
+				Error: {deductionError.message}
 			</div>
 		);
 	}
@@ -96,6 +149,7 @@ const Deductions = () => {
 						refetch={refetchDeductions}
 						deleteItem={deleteDeduction}
 						deletingFetchState={deletingFetchState}
+						editHandler={editHandler}
 					/>
 				) : (
 					<div className="p-8">
@@ -112,6 +166,20 @@ const Deductions = () => {
 				isOpen={isModalOpen}
 				onClose={closeModal}
 			/>
+			{deductionLoading ? (
+				<Loader />
+			) : (
+				deductionId &&
+				deduction?.doc && (
+					<UpdateForm
+						update={updateDeduction}
+						task="Deduction"
+						isOpen={isUpdateModalOpen}
+						onClose={closeUpdateModal}
+						item={deduction?.doc}
+					/>
+				)
+			)}
 		</>
 	);
 };

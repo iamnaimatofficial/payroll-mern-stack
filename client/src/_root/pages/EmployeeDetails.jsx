@@ -4,6 +4,7 @@ import Loader from "../../components/shared/Loader";
 import { Link, useParams } from "react-router-dom";
 import toast from "react-hot-toast";
 import { Button } from "@material-tailwind/react";
+import { FaArrowCircleLeft } from "react-icons/fa";
 
 const EmployeeDetails = () => {
 	const { employeeId } = useParams();
@@ -16,8 +17,6 @@ const EmployeeDetails = () => {
 
 	const { data: bankDetails, isLoading: bankDetailsLoading } =
 		useGetEmployeeBankDetailsQuery(employeeId);
-
-	console.log(bankDetailsLoading);
 
 	if (employeeLoading) {
 		return <Loader />;
@@ -33,13 +32,20 @@ const EmployeeDetails = () => {
 	return (
 		employee && (
 			<div className="p-4 mb-4">
-				<div className="mb-6 text-right">
+				<div className="mb-6 flex justify-between items-center">
+					<Link
+						to={`/employees`}
+						className="btn back-link flex justify-center items-center gap-2"
+					>
+						<FaArrowCircleLeft />
+						Go Back
+					</Link>
 					<Button
 						className={`text-base btn bg-indigo-500 text-white p-8 mr-20`}
 						disabled={isDisabled}
 					>
 						<Link to={`/employees/payslip/${employee?.doc?._id}`}>
-							Generate Payslip
+							Generate Pay Slip
 						</Link>
 					</Button>
 				</div>
@@ -54,6 +60,11 @@ const EmployeeDetails = () => {
 								label="Employee Type"
 								value={employee?.doc?.employeeType}
 							/>
+							<Detail
+								label="Designation"
+								value={employee?.doc?.designation.name}
+							/>
+							<Detail label="Scale" value={employee?.doc?.scale.name} />
 							<Detail label="Section" value={employee?.doc?.section.name} />
 							<Detail label="Basic Pay" value={employee?.doc?.basicPay} />
 							<Detail label="Phone Number" value={employee?.doc?.phoneNumber} />
@@ -64,11 +75,7 @@ const EmployeeDetails = () => {
 							<Detail label="Entry Date" value={employee?.doc?.entryDate} />
 							<Detail label="Status" value={employee?.doc?.status} />
 							<Detail label="NTN" value={employee?.doc?.NTN} />
-							<Detail
-								label="Designation"
-								value={employee?.doc?.designation.name}
-							/>
-							<Detail label="Scale" value={employee?.doc?.scale.name} />
+
 							<Detail
 								label="Permanent Address"
 								value={employee?.doc?.permanentAddress}
@@ -101,11 +108,11 @@ const EmployeeDetails = () => {
 						</div>
 					) : (
 						<div className="p-8 text-center">
-							<Button variant="gradient" color="green">
-								<Link to={`/employees/bank-details/${employee?.doc?._id}`}>
+							<Link to={`/employees/bank-details/${employee?.doc?._id}`}>
+								<Button variant="gradient" color="green">
 									Add Bank Details
-								</Link>
-							</Button>
+								</Button>
+							</Link>
 						</div>
 					)}
 				</div>

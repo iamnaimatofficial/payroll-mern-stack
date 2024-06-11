@@ -7,7 +7,13 @@ import Paginate from "../Paginate";
 
 const ITEMS_PER_PAGE = 10;
 
-const TableView = ({ data, deleteItem, refetch, deletingFetchState }) => {
+const TableView = ({
+	data,
+	deleteItem,
+	refetch,
+	deletingFetchState,
+	editHandler,
+}) => {
 	const [deleteId, setDeleteId] = useState(null);
 	const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -72,7 +78,9 @@ const TableView = ({ data, deleteItem, refetch, deletingFetchState }) => {
 							<td className="py-2 px-4">{item.name}</td>
 							<td className="py-2 px-4">
 								<div className="flex items-center gap-4">
-									<FaEdit className="text-green-600" />
+									<button onClick={() => editHandler(item._id)}>
+										<FaEdit className="text-green-600" />
+									</button>
 									<button onClick={() => openModal(item._id)}>
 										<FaTrashAlt className="text-red-600" />
 									</button>
@@ -99,6 +107,7 @@ TableView.propTypes = {
 	deleteItem: PropTypes.func.isRequired,
 	refetch: PropTypes.func.isRequired,
 	deletingFetchState: PropTypes.object.isRequired,
+	editHandler: PropTypes.func.isRequired,
 };
 
 export default TableView;

@@ -74,7 +74,7 @@ const Dashboard = () => {
 	return (
 		<div className="p-4">
 			<h2 className="lg:text-3xl font-bold text-gray-800 mb-4 border-b-2 py-2">
-				Welcome to the BISE Payroll Dashboard👋
+				Welcome to the payroll dashboard👋
 			</h2>
 			<div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-4">
 				{cardsData.map((card) => (

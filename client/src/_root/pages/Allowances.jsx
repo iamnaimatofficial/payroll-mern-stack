@@ -7,12 +7,19 @@ import Loader from "../../components/shared/Loader";
 import {
 	useCreateAllowanceMutation,
 	useDeleteAllowanceMutation,
+	useGetAllowanceDetailsQuery,
 	useGetAllowancesQuery,
+	useUpdateAllowanceMutation,
 } from "../../query/services/allowancesApi";
 import { Button } from "@material-tailwind/react";
 import { FaPlus } from "react-icons/fa";
+import UpdateForm from "../../components/shared/form/UpdateForm.";
 
 const Allowances = () => {
+	const [allowanceId, setAllowanceId] = useState("");
+	const [isModalOpen, setIsModalOpen] = useState(false);
+	const [isUpdateModalOpen, setIsUpdateModalOpen] = useState(false);
+
 	const [deleteAllowance, deletingFetchState] = useDeleteAllowanceMutation();
 	const {
 		data: allowances,
@@ -32,10 +39,44 @@ const Allowances = () => {
 		},
 	] = useCreateAllowanceMutation();
 
+	const {
+		data: allowance,
+		isLoading: allowanceLoading,
+		error: allowanceError,
+	} = useGetAllowanceDetailsQuery(allowanceId, {
+		skip: !allowanceId,
+	});
+	const [
+		updateAllowance,
+		{
+			isLoading: isUpdatingAllowance,
+			isSuccess: isUpdateAllowanceSuccess,
+			isError: isUpdateAllowanceError,
+			error: updateAllowanceError,
+		},
+	] = useUpdateAllowanceMutation();
+
 	useEffect(() => {
+		if (isUpdateAllowanceSuccess && !isUpdateAllowanceError) {
+			toast.success("Allowance updated successfully");
+			refetchAllowances();
+		} else if (isUpdateAllowanceError && updateAllowanceError?.data?.message) {
+			toast.error(
+				`${updateAllowanceError.status}: ${updateAllowanceError.data.message}`
+			);
+		}
+	}, [
+		isUpdateAllowanceError,
+		isUpdateAllowanceSuccess,
+		refetchAllowances,
+		updateAllowanceError,
+	]);
+
+	useEffect(() => {
+		refetchAllowances();
 		if (isCreateAllowanceSuccess && !isCreateAllowanceError) {
-			toast.success("Allowance created successfully.");
 			// Refetch allowances data after successful creation
+			toast.success("New allowance added successfully");
 			refetchAllowances();
 		} else if (isCreateAllowanceError && createAllowanceError?.data?.message) {
 			toast.error(
@@ -49,19 +90,34 @@ const Allowances = () => {
 		refetchAllowances,
 	]);
 
-	const [isModalOpen, setIsModalOpen] = useState(false);
-
 	// Function to open the modal
-	const openModal = () => {
-		setIsModalOpen(true);
+	const openModal = () => setIsModalOpen(true);
+
+	const closeModal = () => setIsModalOpen(false);
+
+	const openUpdateModal = () => setIsUpdateModalOpen(true);
+
+	const closeUpdateModal = () => {
+		setIsUpdateModalOpen(false);
+		setAllowanceId("");
 	};
 
-	const closeModal = () => {
-		setIsModalOpen(false);
+	const editHandler = (id) => {
+		setAllowanceId(id);
+		openUpdateModal();
+		console.log(id);
 	};
 
-	if (isCreatingAllowance || isAllowancesLoading) {
+	if (isCreatingAllowance || isAllowancesLoading || isUpdatingAllowance) {
 		return <Loader />;
+	}
+
+	if (allowanceError) {
+		return (
+			<div className="text-red-400 bg-red-100 p-12 text-center min-w-full m-auto">
+				Error: {allowanceError.message}
+			</div>
+		);
 	}
 
 	if (isAllowancesError || allowancesError) {
@@ -94,6 +150,7 @@ const Allowances = () => {
 						refetch={refetchAllowances}
 						deleteItem={deleteAllowance}
 						deletingFetchState={deletingFetchState}
+						editHandler={editHandler}
 					/>
 				) : (
 					<div className="p-8">
@@ -110,6 +167,20 @@ const Allowances = () => {
 				isOpen={isModalOpen}
 				onClose={closeModal}
 			/>
+			{allowanceLoading ? (
+				<Loader />
+			) : (
+				allowanceId &&
+				allowance?.doc && (
+					<UpdateForm
+						update={updateAllowance}
+						task="Allowance"
+						isOpen={isUpdateModalOpen}
+						onClose={closeUpdateModal}
+						item={allowance?.doc}
+					/>
+				)
+			)}
 		</>
 	);
 };

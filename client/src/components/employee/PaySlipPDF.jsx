@@ -7,8 +7,8 @@ import { styles } from "./PaySlipStyles";
 const PaySlipPDF = (props) => {
 	const {
 		employee,
-		// employeeAllowances,
-		// employeeDeductions,
+		employeeAllowances,
+		employeeDeductions,
 		years,
 		months,
 		days,
@@ -19,6 +19,9 @@ const PaySlipPDF = (props) => {
 
 	let allowanceCount = 1;
 	let deductionCount = 1;
+
+	console.log(employeeAllowances);
+	console.log(employeeDeductions);
 
 	return (
 		<Document>
@@ -126,7 +129,7 @@ const PaySlipPDF = (props) => {
 								<Text style={styles.tableCell}>{employee.basicPay}</Text>
 							</View>
 						</View>
-						{/* {employeeAllowances?.allowances &&
+						{employeeAllowances?.allowances &&
 							employeeAllowances?.allowances.length > 0 &&
 							employeeAllowances?.allowances?.map((employeeAllowance) => (
 								<View style={styles.tableRow} key={employeeAllowance._id}>
@@ -149,11 +152,11 @@ const PaySlipPDF = (props) => {
 										</Text>
 									</View>
 								</View>
-							))} */}
+							))}
 					</View>
 				</View>
 				{/*  Deductions table */}
-				{/* <View style={styles.section}>
+				<View style={styles.section}>
 					<Text style={styles.sectionTitle}>Deductions</Text>
 					<View style={styles.table}>
 						<View style={[styles.tableRow, styles.tableHeader]}>
@@ -181,7 +184,7 @@ const PaySlipPDF = (props) => {
 												{ textAlign: "left !important" },
 											]}
 										>
-											{employee?.deduction?.name}
+											{employeeDeduction?.deduction?.name}
 										</Text>
 									</View>
 									<View style={[styles.mainCol]}>
@@ -192,7 +195,7 @@ const PaySlipPDF = (props) => {
 								</View>
 							))}
 					</View>
-				</View> */}
+				</View>
 				{/* Summary section */}
 				<View style={styles.section}>
 					<Text style={styles.sectionTitle}>Summary</Text>

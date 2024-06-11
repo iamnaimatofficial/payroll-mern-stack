@@ -117,7 +117,7 @@ const SignInForm = () => {
 							className="w-full bg-green-500 text-white py-2 rounded-md hover:bg-green-600 transition duration-200"
 							disabled={isLoading}
 						>
-							{isLoading ? "Loading..." : "Continue"}
+							{isLoading ? "Loading..." : "Login"}
 						</button>
 					</form>
 					<div className="mt-4 text-center">

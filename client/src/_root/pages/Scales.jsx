@@ -6,12 +6,19 @@ import Loader from "../../components/shared/Loader";
 import {
 	useCreateScaleMutation,
 	useDeleteScaleMutation,
+	useGetScaleDetailsQuery,
 	useGetScalesQuery,
+	useUpdateScaleMutation,
 } from "../../query/services/scalesApi";
 import { FaPlus } from "react-icons/fa";
 import { Button } from "@material-tailwind/react";
+import UpdateForm from "../../components/shared/form/UpdateForm.";
 
 const Scales = () => {
+	const [scaleId, setscaleId] = useState("");
+	const [isModalOpen, setIsModalOpen] = useState(false);
+	const [isUpdateModalOpen, setIsUpdateModalOpen] = useState(false);
+
 	const [deleteScale, deletingFetchState] = useDeleteScaleMutation();
 	const {
 		data: scales,
@@ -31,9 +38,27 @@ const Scales = () => {
 		},
 	] = useCreateScaleMutation();
 
+	const {
+		data: scale,
+		isLoading: scaleLoading,
+		error: scaleError,
+	} = useGetScaleDetailsQuery(scaleId, {
+		skip: !scaleId,
+	});
+
+	const [
+		updateScale,
+		{
+			isLoading: isUpdatingScale,
+			isSuccess: isUpdateScaleSuccess,
+			isError: isUpdateScaleError,
+			error: updateScaleError,
+		},
+	] = useUpdateScaleMutation();
+
 	useEffect(() => {
 		if (isCreateScaleSuccess && !isCreateScaleError) {
-			toast.success("Scale created successfully.");
+			toast.success("New scale created successfully.");
 			// Refetch Scales data after successful creation
 			refetchScales();
 		} else if (isCreateScaleError && createScaleError?.data?.message) {
@@ -48,18 +73,41 @@ const Scales = () => {
 		refetchScales,
 	]);
 
-	const [isModalOpen, setIsModalOpen] = useState(false);
+	useEffect(() => {
+		if (isUpdateScaleSuccess && !isUpdateScaleError) {
+			toast.success("Scale updated successfully");
+			refetchScales();
+		} else if (isUpdateScaleError && updateScaleError?.data?.message) {
+			toast.error(
+				`${updateScaleError.status}: ${updateScaleError.data.message}`
+			);
+		}
+	}, [
+		isUpdateScaleError,
+		isUpdateScaleSuccess,
+		refetchScales,
+		updateScaleError,
+	]);
 
 	// Function to open the modal
-	const openModal = () => {
-		setIsModalOpen(true);
+	const openModal = () => setIsModalOpen(true);
+
+	const closeModal = () => setIsModalOpen(false);
+
+	const openUpdateModal = () => setIsUpdateModalOpen(true);
+
+	const closeUpdateModal = () => {
+		setIsUpdateModalOpen(false);
+		setscaleId("");
 	};
 
-	const closeModal = () => {
-		setIsModalOpen(false);
+	const editHandler = (id) => {
+		setscaleId(id);
+		openUpdateModal();
+		console.log(id);
 	};
 
-	if (isCreatingScale || isScalesLoading) {
+	if (isCreatingScale || isScalesLoading || isUpdatingScale) {
 		return <Loader />;
 	}
 
@@ -67,6 +115,14 @@ const Scales = () => {
 		return (
 			<div className="text-red-400 text-center min-w-full m-auto">
 				Error: {scalesError.message}
+			</div>
+		);
+	}
+
+	if (scaleError) {
+		return (
+			<div className="text-red-400 text-center min-w-full m-auto">
+				Error: {scaleError.message}
 			</div>
 		);
 	}
@@ -93,6 +149,7 @@ const Scales = () => {
 						refetch={refetchScales}
 						deleteItem={deleteScale}
 						deletingFetchState={deletingFetchState}
+						editHandler={editHandler}
 					/>
 				) : (
 					<div className="p-8">
@@ -109,6 +166,20 @@ const Scales = () => {
 				isOpen={isModalOpen}
 				onClose={closeModal}
 			/>
+			{scaleLoading ? (
+				<Loader />
+			) : (
+				scaleId &&
+				scale?.doc && (
+					<UpdateForm
+						update={updateScale}
+						task="Scale"
+						isOpen={isUpdateModalOpen}
+						onClose={closeUpdateModal}
+						item={scale?.doc}
+					/>
+				)
+			)}
 		</>
 	);
 };

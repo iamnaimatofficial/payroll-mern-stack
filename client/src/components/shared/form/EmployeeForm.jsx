@@ -56,6 +56,7 @@ const EmployeeForm = (props) => {
 					<select
 						id="designation"
 						name="designation"
+						value={formData.designation}
 						onChange={handleChange}
 						className="input-field"
 						required
@@ -95,6 +96,7 @@ const EmployeeForm = (props) => {
 					<select
 						id="employeeType"
 						name="employeeType"
+						value={formData.employeeType}
 						onChange={handleChange}
 						className="input-field"
 					>
@@ -120,6 +122,7 @@ const EmployeeForm = (props) => {
 					<select
 						id="scale"
 						name="scale"
+						value={formData.scale}
 						onChange={handleChange}
 						className="input-field"
 						required
@@ -147,6 +150,7 @@ const EmployeeForm = (props) => {
 						<select
 							id="section"
 							name="section"
+							value={formData.section}
 							onChange={handleChange}
 							className="input-field "
 							required
@@ -213,11 +217,12 @@ const EmployeeForm = (props) => {
 					<select
 						id="gender"
 						name="gender"
+						value={formData.gender}
 						onChange={handleChange}
 						className="input-field"
 						required
 					>
-						<option value={formData.gender}>--Select gender--</option>
+						<option value={""}>--Select gender--</option>
 						{GenderOptions.map((gender) => (
 							<option key={gender.value} value={gender.value}>
 								{gender.label}
@@ -248,11 +253,12 @@ const EmployeeForm = (props) => {
 					<select
 						id="status"
 						name="status"
+						value={formData.status}
 						onChange={handleChange}
 						className="input-field"
 						required
 					>
-						<option value={formData.status}>--Select status--</option>
+						<option value="">--Select status--</option>
 						<option value="Active" defaultChecked>
 							Active
 						</option>

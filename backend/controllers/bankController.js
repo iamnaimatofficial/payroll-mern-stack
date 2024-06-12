@@ -13,22 +13,18 @@ export const createBankDetails = createOne(EmployeeBankDetails);
 // @access Private/Admin
 // export const getBankDetailById = getOne(EmployeeBankDetails);
 export const getBankDetailById = catchAsync(async (req, res) => {
-	const bankDetails = await EmployeeBankDetails.findOne({
+	const doc = await EmployeeBankDetails.findOne({
 		employeeId: req.params.id,
 	});
 
-	console.log(bankDetails);
-
-	if (bankDetails) {
-		res.status(200).json({
-			status: "success",
-			doc: bankDetails,
-		});
+	if (!doc) {
+		console.log("Bank data not found!");
+		return next(new AppError("No document found with that ID", 404));
 	}
 
-	res.send(404).json({
-		status: "fail",
-		doc: null,
+	res.status(200).json({
+		status: "success",
+		doc,
 	});
 });
 

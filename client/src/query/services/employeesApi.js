@@ -23,10 +23,10 @@ export const EmployeesApi = apiSlice.injectEndpoints({
 			keepUnusedDataFor: 5,
 		}),
 		updateEmployee: builder.mutation({
-			query: (Employee) => ({
-				url: `${EMPLOYEES_URL}/${Employee._id}`,
+			query: (employee) => ({
+				url: `${EMPLOYEES_URL}/${employee._id}`,
 				method: "PUT",
-				body: Employee,
+				body: employee,
 			}),
 			keepUnusedDataFor: 5,
 		}),

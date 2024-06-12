@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { useGetDesignationsQuery } from "../../query/services/designationApi";
 import { useGetScalesQuery } from "../../query/services/scalesApi";
 import { useGetSectionsQuery } from "../../query/services/sectionApi";
@@ -14,6 +14,7 @@ import Loader from "../../components/shared/Loader";
 
 const EditEmployee = () => {
 	const { employeeId } = useParams();
+	const navigate = useNavigate();
 
 	const {
 		data: employee,
@@ -23,10 +24,13 @@ const EditEmployee = () => {
 
 	const [
 		updateEmployee,
-		{ isLoading: isUpdatingEmployee, error: updateEmployeeError },
+		{
+			isLoading: isUpdatingEmployee,
+			isSuccess: updateEmployeeSuccess,
+			error: updateEmployeeError,
+		},
 	] = useUpdateEmployeeMutation();
 
-	console.log(employee);
 	const [formData, setFormData] = useState({
 		name: "",
 		fatherName: "",
@@ -74,7 +78,12 @@ const EditEmployee = () => {
 		}
 	}, [employee]);
 
-	console.log(formData);
+	useEffect(() => {
+		if (updateEmployeeSuccess && !employeeError && employeeId) {
+			toast.success("Employee updated successfully.");
+			navigate(`/employees/${employeeId}`);
+		}
+	}, [employeeError, employeeId, navigate, updateEmployeeSuccess]);
 
 	const { data: scales, isLoading: isScalesLoading } = useGetScalesQuery();
 
@@ -84,7 +93,6 @@ const EditEmployee = () => {
 		useGetDesignationsQuery();
 
 	const handleChange = (e) => {
-		console.log(e.target.value);
 		const { name, value } = e.target;
 		setFormData((prevData) => ({
 			...prevData,
@@ -92,10 +100,10 @@ const EditEmployee = () => {
 		}));
 	};
 
-	const handleSubmit = (e) => {
+	const handleSubmit = async (e) => {
 		e.preventDefault();
 		try {
-			updateEmployee(formData);
+			await updateEmployee({ _id: employeeId, ...formData });
 		} catch (error) {
 			console.error(error);
 			toast.error(error);
@@ -106,10 +114,22 @@ const EditEmployee = () => {
 		employeeLoading ||
 		isScalesLoading ||
 		isDesignationsLoading ||
-		isSectionLoading
+		isSectionLoading ||
+		isUpdatingEmployee
 	) {
 		return <Loader />;
 	}
+
+	if (employeeError) {
+		toast.error(`Error: ${employeeError?.data?.message}`);
+		return null;
+	}
+
+	if (updateEmployeeError) {
+		toast.error(`Error: ${updateEmployeeError?.data?.message}`);
+		return null;
+	}
+
 	return (
 		<div className="p-6">
 			<Typography
@@ -118,6 +138,7 @@ const EditEmployee = () => {
 			>
 				Edit Employee Form
 			</Typography>
+
 			<EmployeeForm
 				handleChange={handleChange}
 				formData={formData}

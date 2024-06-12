@@ -1,5 +1,4 @@
 import { useGetEmployeeDetailsQuery } from "../../query/services/employeesApi";
-import { useGetEmployeeBankDetailsQuery } from "../../query/services/employeeBankApi";
 import Loader from "../../components/shared/Loader";
 import { Link, useParams } from "react-router-dom";
 import toast from "react-hot-toast";
@@ -13,10 +12,7 @@ const EmployeeDetails = () => {
 		data: employee,
 		isLoading: employeeLoading,
 		error: employeeError,
-	} = useGetEmployeeDetailsQuery(employeeId);
-
-	const { data: bankDetails, isLoading: bankDetailsLoading } =
-		useGetEmployeeBankDetailsQuery(employeeId);
+	} = useGetEmployeeDetailsQuery(employeeId, { skip: !employeeId });
 
 	if (employeeLoading) {
 		return <Loader />;
@@ -27,6 +23,7 @@ const EmployeeDetails = () => {
 		return null;
 	}
 
+	const bankDetails = employee?.doc?.bankDetails;
 	const isDisabled = !bankDetails;
 
 	return (
@@ -84,26 +81,21 @@ const EmployeeDetails = () => {
 						</div>
 					</div>
 
-					{bankDetailsLoading ? (
-						<Loader />
-					) : bankDetails ? (
+					{bankDetails ? (
 						<div>
 							<h2 className="text-2xl font-bold mb-4">Bank Details</h2>
 							<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 								<Detail
 									label="Account Title"
-									value={bankDetails?.doc?.accountTitle}
+									value={bankDetails?.accountTitle}
 								/>
 								<Detail
 									label="Account Number"
-									value={bankDetails?.doc?.accountNumber}
+									value={bankDetails?.accountNumber}
 								/>
-								<Detail label="Bank" value={bankDetails?.doc?.bank} />
-								<Detail label="Branch" value={bankDetails?.doc?.branch} />
-								<Detail
-									label="Branch Code"
-									value={bankDetails?.doc?.branchCode}
-								/>
+								<Detail label="Bank" value={bankDetails?.bank} />
+								<Detail label="Branch" value={bankDetails?.branch} />
+								<Detail label="Branch Code" value={bankDetails?.branchCode} />
 							</div>
 						</div>
 					) : (

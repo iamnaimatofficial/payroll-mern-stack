@@ -82,7 +82,7 @@ input {
 		@apply mt-1 py-2 px-3 border-2 appearance-none border-gray-200 shadow-sm rounded-md w-full focus:outline-none focus:ring-1 focus:ring-green-500 leading-tight;
 	}
 	.btn {
-		@apply py-2 px-6 rounded-md transition duration-200 ease-out font-semibold outline-none border-none;
+		@apply py-2 px-6 rounded-md transition duration-200 ease-out font-semibold outline-none border-none text-lg;
 	}
 	.primary-btn {
 		@apply bg-green-500 text-white hover:bg-green-600 focus:bg-green-600;

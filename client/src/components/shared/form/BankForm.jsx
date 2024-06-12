@@ -1,5 +1,4 @@
 /* eslint-disable react/prop-types */
-import { Button } from "@material-tailwind/react";
 import InputField from "./InputField";
 
 const BankForm = ({ handleChange, handleSubmit, bankData }) => {
@@ -63,14 +62,9 @@ const BankForm = ({ handleChange, handleSubmit, bankData }) => {
 							required
 						/>
 					</div>
-					<Button
-						type="submit"
-						variant="gradient"
-						color="green"
-						className="col-span-2"
-					>
-						Submit
-					</Button>
+					<button type="submit" className="col-span-2 btn primary-btn ">
+						Save
+					</button>
 				</div>
 			</form>
 		</div>

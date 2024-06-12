@@ -116,14 +116,6 @@ const Payroll = () => {
 	);
 	const pageCount = Math.ceil(employees?.doc?.length / ITEMS_PER_PAGE);
 
-	const isEmployeeData =
-		employees &&
-		employees?.doc &&
-		employeeAllowances &&
-		employeeAllowances?.doc &&
-		employeeDeductions &&
-		employeeDeductions?.doc;
-
 	if (
 		employeeAllowancesLoading ||
 		employeeDeductionsLoading ||
@@ -143,7 +135,7 @@ const Payroll = () => {
 					<h1 className="text-4xl text-green-600 font-bold ">
 						Employees Payroll
 					</h1>
-					{isEmployeeData && (
+					{employees && (
 						<PDFDownloadLink
 							document={
 								<PayrollReport

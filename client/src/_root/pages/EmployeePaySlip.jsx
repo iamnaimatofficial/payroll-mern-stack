@@ -103,6 +103,8 @@ const EmployeePaySlip = () => {
 	const isData =
 		employee?.doc && employeeAllowances?.doc && employeeDeductions?.doc;
 
+	if (!employee?.dco && employeeAllowances?.doc && employeeDeductions?.doc) {
+	}
 	return (
 		<div className="p-4 mb-4">
 			<div className="flex justify-between items-center mb-4">
@@ -220,6 +222,12 @@ const EmployeePaySlip = () => {
 						</div>
 
 						<div className="info-item">
+							<strong>Phone Number:</strong> {employee?.doc?.phoneNumber}
+						</div>
+						<div className="info-item">
+							<strong>WhatsApp:</strong> {employee?.doc?.whatsApp}
+						</div>
+						<div className="info-item">
 							<strong>Email:</strong>{" "}
 							<a
 								href={`mailto:${employee?.doc?.email}`}
@@ -231,12 +239,6 @@ const EmployeePaySlip = () => {
 						<div className="info-item ">
 							<strong>Permanent Address:</strong>{" "}
 							{employee?.doc?.permanentAddress}
-						</div>
-						<div className="info-item">
-							<strong>Phone Number:</strong> {employee?.doc?.phoneNumber}
-						</div>
-						<div className="info-item">
-							<strong>WhatsApp:</strong> {employee?.doc?.whatsApp}
 						</div>
 					</div>
 				</div>

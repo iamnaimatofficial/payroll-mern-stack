@@ -32,8 +32,6 @@ const createSendToken = catchAsync(async (user, statusCode, res) => {
 export const login = catchAsync(async (req, res, next) => {
 	const { email, password } = req.body;
 
-	console.log({ email, password });
-
 	// 1) Check if email and password exists
 	if (!email || !password) {
 		return next(new AppError("Please provide email and password", 400));
@@ -41,8 +39,6 @@ export const login = catchAsync(async (req, res, next) => {
 
 	// 2) Check the user exists && password is correct
 	const user = await User.findOne({ email }).select("+password");
-
-	console.log(user);
 
 	if (!user || !(await user.correctPassword(password, user.password))) {
 		return next(new AppError("Incorrect email or password", 401));
@@ -66,8 +62,6 @@ export const signup = catchAsync(async (req, res, next) => {
 
 export const logout = catchAsync(async (req, res, next) => {
 	const user = req.user;
-
-	console.log("logout", user);
 
 	// Clear the refreshToken cookie on the client
 	res.clearCookie("jwt");

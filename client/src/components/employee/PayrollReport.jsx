@@ -58,7 +58,7 @@ const styles = StyleSheet.create({
 		fontSize: 14,
 		textAlign: "center",
 		margin: 6,
-		fontWeight: "bold",
+		fontWeight: "800",
 	},
 	subHeader: {
 		fontSize: 12,

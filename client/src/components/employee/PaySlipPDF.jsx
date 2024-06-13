@@ -20,9 +20,6 @@ const PaySlipPDF = (props) => {
 	let allowanceCount = 1;
 	let deductionCount = 1;
 
-	console.log(employeeAllowances);
-	console.log(employeeDeductions);
-
 	return (
 		<Document>
 			<Page size="A4" style={styles.page}>
@@ -45,21 +42,23 @@ const PaySlipPDF = (props) => {
 				{employee && (
 					<View style={styles.section}>
 						<Text style={styles.sectionTitle}>
-							Personal Information of Mr{" "}
-							{employee.name && employee.name.toUpperCase()} d/w/s of{" "}
-							{employee.fatherName && employee.fatherName.toUpperCase()}
+							Personal Information of Mr {employee.name.toUpperCase()} s/d/w of
+							{employee.fatherName.toUpperCase()}
 						</Text>
 						<View style={[styles.tableRow, { marginBottom: "25px" }]}>
 							<View style={styles.employeeCol}>
-								{/* <Text style={styles.text}>
-									Personnel Number: {employee.personnelNumber}
-								</Text> */}
-								<Text style={styles.text}>Date of Birth: 12/3/1990</Text>
-								<Text style={styles.text}>Entry Date: 12/3/2020</Text>
+								<Text style={styles.text}>Gender: {employee.gender}</Text>
+								<Text style={styles.text}>
+									Date of Birth: {employee.dob?.toString().split("T")[0]}
+								</Text>
 								<Text style={styles.text}>NTN: {employee.NTN}</Text>
 							</View>
 							<View style={styles.employeeCol}>
 								<Text style={styles.text}>CNIC: {employee.cnic} </Text>
+								<Text style={styles.text}>
+									Entry Date: {employee.entryDate?.toString().split("T")[0]}
+								</Text>
+
 								<Text style={styles.text}>
 									Length of Service:{" "}
 									{years ? (
@@ -88,7 +87,6 @@ const PaySlipPDF = (props) => {
 									Section: {employee?.section?.name}
 								</Text>
 								<Text style={styles.text}>Scale: {employee?.scale.name}</Text>
-								<Text style={styles.text}>Gender: {employee.gender}</Text>
 							</View>
 							<View style={styles.employeeCol}>
 								<Text style={styles.text}>
@@ -126,7 +124,9 @@ const PaySlipPDF = (props) => {
 								<Text style={styles.tableCell}>Basic Pay</Text>
 							</View>
 							<View style={[styles.mainCol]}>
-								<Text style={styles.tableCell}>{employee.basicPay}</Text>
+								<Text style={styles.tableCell}>
+									{employee.basicPay.toLocaleString()}
+								</Text>
 							</View>
 						</View>
 						{employeeAllowances?.allowances &&
@@ -201,36 +201,42 @@ const PaySlipPDF = (props) => {
 					<Text style={styles.sectionTitle}>Summary</Text>
 					<View style={[styles.table, styles.summaryTable]}>
 						<View style={[styles.tableRow, styles.tableHeader]}>
-							<View style={[styles.tableCol]}>
+							<View style={[styles.summaryCol]}>
+								<Text style={styles.tableCell}>Basic Pay</Text>
+							</View>
+							<View style={[styles.summaryCol]}>
 								<Text style={styles.tableCell}>Total Allowances</Text>
 							</View>
-							<View style={[styles.tableCol]}>
+							<View style={[styles.summaryCol]}>
 								<Text style={styles.tableCell}>Gross Pay</Text>
 							</View>
-							<View style={[styles.tableCol]}>
+							<View style={[styles.summaryCol]}>
 								<Text style={styles.tableCell}>Total Deductions</Text>
 							</View>
-							<View style={[styles.tableCol]}>
+							<View style={[styles.summaryCol]}>
 								<Text style={styles.tableCell}>Net Pay</Text>
 							</View>
 						</View>
 						{summary && (
 							<View style={styles.tableRow}>
-								<View style={[styles.tableCol]}>
+								<View style={[styles.summaryCol]}>
+									<Text style={styles.tableCell}>{summary.basicPay}</Text>
+								</View>
+								<View style={[styles.summaryCol]}>
 									<Text style={styles.tableCell}>
 										{summary.totalAllowances}
 									</Text>
 								</View>
-								<View style={[styles.tableCol]}>
+								<View style={[styles.summaryCol]}>
 									<Text style={styles.tableCell}>{summary.grossPay}</Text>
 								</View>
-								<View style={[styles.tableCol]}>
+								<View style={[styles.summaryCol]}>
 									<Text style={styles.tableCell}>
 										{" "}
 										-{summary.totalDeductions}
 									</Text>
 								</View>
-								<View style={[styles.tableCol]}>
+								<View style={[styles.summaryCol]}>
 									<Text style={styles.tableCell}>{summary.netPay}</Text>
 								</View>
 							</View>

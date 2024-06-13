@@ -20,7 +20,7 @@ export const styles = StyleSheet.create({
 		marginBottom: 10,
 		paddingVertical: 10,
 		paddingHorizontal: 20,
-		fontSize: 20,
+		fontSize: 16,
 		fontWeight: "bold",
 	},
 	titleContainer: {
@@ -47,12 +47,12 @@ export const styles = StyleSheet.create({
 		marginBottom: 20,
 	},
 	sectionTitle: {
-		fontSize: 14,
+		fontSize: 12,
 		fontWeight: "700",
 		marginBottom: 10,
 	},
 	text: {
-		fontSize: 12,
+		fontSize: 10,
 		marginBottom: 2,
 	},
 	// Table styles
@@ -96,7 +96,7 @@ export const styles = StyleSheet.create({
 	tableCell: {
 		margin: "auto",
 		marginTop: 5,
-		fontSize: 10,
+		fontSize: 8,
 		paddingLeft: 5,
 		paddingRight: 5,
 		paddingTop: 2,
@@ -112,9 +112,12 @@ export const styles = StyleSheet.create({
 		marginTop: 20,
 		textAlign: "right",
 	},
-	summaryLabel: {
-		fontSize: 12,
-		fontWeight: "bold",
+	summaryCol: {
+		width: "20%",
+		borderStyle: "solid",
+		borderWidth: 1,
+		borderLeftWidth: 0,
+		borderTopWidth: 0,
 	},
 	summaryValue: {
 		fontSize: 12,

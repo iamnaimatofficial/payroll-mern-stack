@@ -4,8 +4,7 @@ import DeleteConfirmationModal from "../DeleteConfirmationModal";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import Paginate from "../Paginate";
-
-const ITEMS_PER_PAGE = 10;
+import { ITEMS_PER_PAGE } from "../../utils/constants";
 
 const TableView = ({
 	data,

@@ -9,3 +9,5 @@ export const EMPLOYEES_URL = "/api/employees";
 export const EMPLOYEE_ALLOWANCES_URL = "/api/employee-allowances";
 export const EMPLOYEE_DEDUCTIONS_URL = "/api/employee-deductions";
 export const EMPLOYEE_BANK_URL = "/api/employees/bank";
+
+export const ITEMS_PER_PAGE = 10;

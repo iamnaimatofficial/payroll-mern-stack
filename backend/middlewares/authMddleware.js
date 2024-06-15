@@ -1,8 +1,9 @@
 import jwt from "jsonwebtoken";
 import User from "../models/userModel.js";
-import asyncHandler from "express-async-handler";
+import catchAsync from "../utils/catchAsync.js";
+import AppError from "../utils/appError.js";
 
-export const protect = asyncHandler(async (req, res, next) => {
+export const protect = catchAsync(async (req, res, next) => {
 	let token;
 
 	if (
@@ -19,14 +20,12 @@ export const protect = asyncHandler(async (req, res, next) => {
 
 			req.user = await User.findById(decoded.userId);
 		} catch (error) {
-			res.status(404);
-			throw new Error("Not Authorized, token failed!");
+			return next(new AppError("Not Authorized, token failed!", 404));
 		}
 	}
 
 	if (!token) {
-		res.status(401);
-		throw new Error("No Authentication, no token found");
+		return next(new AppError("No Authentication, no token found", 401));
 	}
 	next();
 });
@@ -35,7 +34,6 @@ export const admin = (req, res, next) => {
 	if (req.user && req.user.isAdmin) {
 		next();
 	} else {
-		res.status(401);
-		throw new Error("Not Authorized as an admin!");
+		return next(new AppError("Not Authorized as an admin!", 401));
 	}
 };

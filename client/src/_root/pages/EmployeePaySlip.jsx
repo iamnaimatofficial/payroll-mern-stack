@@ -103,8 +103,6 @@ const EmployeePaySlip = () => {
 	const isData =
 		employee?.doc && employeeAllowances?.doc && employeeDeductions?.doc;
 
-	if (!employee?.dco && employeeAllowances?.doc && employeeDeductions?.doc) {
-	}
 	return (
 		<div className="p-4 mb-4">
 			<div className="flex justify-between items-center mb-4">

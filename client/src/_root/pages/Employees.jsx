@@ -9,8 +9,7 @@ import DeleteConfirmationModal from "../../components/DeleteConfirmationModal";
 import toast from "react-hot-toast";
 import Loader from "../../components/shared/Loader";
 import Paginate from "../../components/Paginate";
-
-const ITEMS_PER_PAGE = 10;
+import { ITEMS_PER_PAGE } from "../../utils/constants";
 
 const Employees = () => {
 	const {

@@ -23,6 +23,7 @@ import employeePayrollRoutes from "./routes/employeePayrollRoutes.js";
 import employeeBankRoutes from "./routes/employeeBankRoutes.js";
 
 const PORT = process.env.PORT || 5000;
+const HOST = process.env.HOST || "localhost";
 
 connectDB();
 
@@ -60,5 +61,6 @@ app.use(globalErrorHandler);
 
 app.listen(
 	PORT,
-	console.log(`Server is Running on ${process.env.NODE_ENV} mode in ${PORT} `)
+	HOST,
+	console.log(`Server is running on http://${HOST}:${PORT} `)
 );
